@@ -31,7 +31,7 @@
 ;;    > call cpct_asicSetScrollVert_asm
 ;;
 ;; Input Parameters (1 Bytes):
-;;  (1B A) scroll_vert - in pixels (max 7 because 3-Bits value)
+;;  (1B L) scroll_vert - in pixels (max 7 because 3-Bits value)
 ;;
 ;; Requirements and limitations:
 ;;
@@ -40,7 +40,7 @@
 ;;  * Asic page can be disconnected with *cpct_asicPageDisconnect* function to recover code at 0x4000 to 0x7FFF.
 ;;
 ;; Destroyed Register values: 
-;;    A, D, L
+;;    A, D, HL
 ;;
 ;; Required memory:
 ;;    C-binding   - 0 bytes
@@ -50,18 +50,20 @@
 ;; (start code)
 ;; Case       | microSecs(us) | CPU Cycles
 ;; ----------------------------------------
-;; Any        |     16        |    64
+;; Any        |     21        |    84
 ;; Asm saving |     0         |    0
 ;; ----------------------------------------
 ;; (end code)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-   ld   d, l                   ;; [1] D = L (Save vertical offset)
+   ld   a, l                   ;; [1] A = L = vertical offset (__z88dk_fastcall)
+   and  #0b00000111            ;; [2] Keep only the 3-Bits value
+   add  a, a                   ;; [1] Shift value left 4-Bits (add a,a : no carry mixed in)
+   add  a, a                   ;; [1] |
+   add  a, a                   ;; [1] |
+   add  a, a                   ;; [1] | 0VVV 0000
+   ld   d, a                   ;; [1] D = vertical offset in bits 4-6
    ld   hl, #ASIC_SSCR         ;; [3] HL = Address of Asic Soft Scroll Control Register
-   rla                         ;; [1] Shift value left 4-Bits
-   rla                         ;; [1] |
-   rla                         ;; [1] |
-   rla                         ;; [1] |
   
    ld   a, #0b10001111         ;; [2] Mask horizontal offset bits and set 3-Bits value
    and (hl)                    ;; [1] | X000 XXXX
