@@ -1,5 +1,11 @@
 src/tilemap.csv
 src/tiles.c
 src/tiles.h
-src/tilemap.c
-src/tilemap.h
+src/zone1.c
+src/zone1.h
+src/zone2.c
+src/zone2.h
+src/zone3.c
+src/zone3.h
+src/zone4.c
+src/zone4.h

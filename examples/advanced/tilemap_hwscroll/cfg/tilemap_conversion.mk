@@ -42,10 +42,11 @@
 ##    required.
 ############################################################################
 
-## Convert img/tilemap.tmx to src/tilemap.c and src/tilemap.h
-##		This file contains a tilemap created with Tiled that uses tiles
-## in img/tiles.png. This macro will convert the tilemap into a C-array
-## named g_tilemap, containing all the IDs of the tiles that are located 
-## at each given location of the C-array.
-##
-$(eval $(call TMX2C,img/tilemap.tmx,g_tilemap,src/))
+## Convert the 4 zones img/zone1.tmx .. zone4.tmx (made with Tiled, same
+## tileset img/tiles.png, same size) to src/zone1.c/.h .. src/zone4.c/.h.
+## Each one is a C-array g_zoneN with the ID of the tile at each location.
+## The scrolling is infinite: after zone 4 the map continues with zone 1.
+$(eval $(call TMX2C,img/zone1.tmx,g_zone1,src/))
+$(eval $(call TMX2C,img/zone2.tmx,g_zone2,src/))
+$(eval $(call TMX2C,img/zone3.tmx,g_zone3,src/))
+$(eval $(call TMX2C,img/zone4.tmx,g_zone4,src/))
