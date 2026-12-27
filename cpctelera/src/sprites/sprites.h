@@ -32,6 +32,7 @@
 #include "drawSprite/transparency_table_macros.h"
 #include "pixel/pixel_macros.h"
 #include "pixel/pixel.h"
+#include "shift/shift.h"
 #include "drawToSpriteBuffer/drawToSpriteBuffer.h"
 #include "screenToSprite/screenToSprite.h"
 #include "drawTile/drawTile.h"
