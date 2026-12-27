@@ -77,7 +77,17 @@
 ;;  ASM-bindings - 23 bytes
 ;;
 ;; Time Measures:
-;;   Measured on a 6 x 35 bytes sprite: 3.4 ms
+;; (start code)
+;;  Case       |  microSecs (us) = NOPs   |  CPU Cycles
+;; ----------------------------------------------------------------------
+;;  Any size   |  (13 W + 13) H + 4       |  (52 W + 52) H + 16
+;;  W=4,H=16   |  1044                    |  4176
+;;  W=6,H=35   |  3189                    |  12756
+;;  W=16,H=64  |  14148                   |  56592
+;; ----------------------------------------------------------------------
+;; (end code)
+;;   *W* = *width*, *H* = *height* (estimated from the instruction timings: loop + setup, without the C binding)
+;;   Measured on a 6 x 35 bytes sprite: about 3400 NOPs
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
    
    ;; Set Up placeholder for the width (B is restored with it for each new row). C = Height is the row counter

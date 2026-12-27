@@ -83,14 +83,17 @@
 ;;
 ;; Time Measures:
 ;; (start code)
-;;  Case       |  Microseconds (estimated)    |
-;; ------------------------------------------
-;;  Any size   |  (25 W + 27) H + 20          |
-;; ------------------------------------------
-;;  W=6,H=35   |  6.2 ms (measured: 6.1 ms)   |
-;; ------------------------------------------
+;;  Case       |  microSecs (us) = NOPs   |  CPU Cycles
+;; ----------------------------------------------------------------------
+;;  Any size   |  (25 W + 16) H + 6       |  (100 W + 64) H + 24
+;;  W=4,H=16   |  1862                    |  7448
+;;  W=6,H=35   |  5816                    |  23264
+;;  W=16,H=64  |  26630                   |  106520
+;; ----------------------------------------------------------------------
 ;; (end code)
-;;   *W* = *width*, *H* = *height* (estimated from the instruction timings)
+;;   *W* = *width*, *H* = *height* (estimated from the instruction timings: loop + setup, without the C binding)
+;;   Measured on a 6 x 35 bytes sprite: about 6100 NOPs
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
    ;; Set Up placeholder for the width (B is restored with it for each new row) and
