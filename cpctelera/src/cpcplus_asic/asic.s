@@ -32,3 +32,10 @@
 .equ CART_GA_PORT_HI,     0x7F   ;; High byte of the port of the Gate Array (RMR2)
 .equ CART_ROM_PORT_HI,    0xDF   ;; High byte of the port of the upper ROM select
 .equ CART_RMR2_LOWER,     0xA0   ;; 101x xbbb: lower ROM bank bbb, ASIC page disconnected
+
+;; PicoGX save channel: a command is 3 reads of the bank 0 (ADDR1, ADDR2, command)
+.equ PICOGX_ADDR1,     0x133C
+.equ PICOGX_ADDR2,     0x25C4
+.equ PICOGX_CMD_READ,  5
+.equ PICOGX_CMD_WRITE, 6
+.equ PICOGX_CMD_STOP,  7

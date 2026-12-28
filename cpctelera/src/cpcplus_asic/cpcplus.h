@@ -31,5 +31,6 @@
 #include "video/video.h"
 #include "firmware/firmware.h"
 #include "cartridge/cartridge.h"
+#include "cartridge/picogx.h"
 
 #endif
