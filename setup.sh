@@ -515,9 +515,10 @@ if $SLIM; then
       coloredMachineEcho "${COLOR_LIGHT_YELLOW}" 0.002 $'\n'"> Warning: could not clean '${SLIM_DIR}' (see '${CPCT_TOOLS_BUILD_LOG}')."
    fi
 
-   ## Examples: 'clean' removes their obj/ folders (and the files generated from their assets), but not the
-   ## final .dsk/.cdt/.cpr/.sna. A failure here does not prevent using CPCtelera
-   if ! make -C "${CPCT_EXAMPLES_DIR}" clean >> "${CPCT_EXAMPLES_BUILD_LOG}" 2>&1; then
+   ## Examples: only their object folders are removed. 'make clean' is not used, as it also removes the files
+   ## generated from the assets, some of which are part of the repository. A failure here does not prevent
+   ## using CPCtelera
+   if ! find "${CPCT_EXAMPLES_DIR}" -type d \( -name obj -o -name obj_cart \) -prune -exec rm -rf {} + >> "${CPCT_EXAMPLES_BUILD_LOG}" 2>&1; then
       coloredMachineEcho "${COLOR_LIGHT_YELLOW}" 0.002 $'\n'"> Warning: could not clean the examples (see '${CPCT_EXAMPLES_BUILD_LOG}')."
    fi
 
