@@ -563,6 +563,33 @@ cpct_PLY_AKG_Stop_asm::
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
+;; Function: cpct_PLY_AKG_SetFadeOut
+;;
+;; Sets the fade out value, subtracted from the volume of the 3 channels (music and sound effects) by the next
+;; calls to cpct_PLY_AKG_Play. Make it change from frame to frame to fade in or out.
+;; A hardware sound (volume envelope) is played with a fixed volume while the value is not 0.
+;; The value is kept by cpct_PLY_AKG_Init: set it back to 0 to hear the next song.
+;;
+;; C Definition:
+;;    void cpct_PLY_AKG_SetFadeOut(u8 value) __z88dk_fastcall;
+;;
+;; Input Parameters (1 byte):
+;;    (1B L) value - 0 = full volume (no fade), 16 or more = silence
+;;
+;; Assembly call (Input parameters on registers):
+;;    > ld a, #value
+;;    > call cpct_PLY_AKG_SetFadeOut_asm
+;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+_cpct_PLY_AKG_SetFadeOut::
+    ld a,l                          ;; [1] A = value (__z88dk_fastcall)
+cpct_PLY_AKG_SetFadeOut_asm::
+    ld (PLY_AKG_FADEOUTVALUE),a     ;; [4] Write it in the code of the player
+    ret                             ;; [3]
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;
 ;; Function: cpct_PLY_AKG_Play
 ;;
 ;; Plays one frame of the subsong
@@ -1494,7 +1521,15 @@ PLY_AKG_PSGREG6_8_INSTR: ld hl,#0
     .db 237
     .db 113
     exx
-    out (c),h
+    ;; Fade out (Arkos Tracker 3.8): the value set by cpct_PLY_AKG_SetFadeOut is subtracted from the volume of
+    ;; the 3 channels (saturated at 0), sound effects included. A is free here: R7 has been sent
+PLY_AKG_FADEOUTVALUE = .+1
+    ld d,#0                             ;; [2] D = fade out value (self-modified)
+    ld a,h                              ;; [1] | R8 = volume of channel A - fade out value
+    sub d                               ;; [1] |
+    jr nc,.+3                           ;; [2/3] |
+    xor a                               ;; [1] |
+    out (c),a
     exx
     out (c),c
     out (c),e
@@ -1502,6 +1537,16 @@ PLY_AKG_PSGREG6_8_INSTR: ld hl,#0
 PLY_AKG_PSGREG9 = .+1
 PLY_AKG_PSGREG10 = .+2
 PLY_AKG_PSGREG9_10_INSTR: ld hl,#0
+    ld a,h                              ;; [1] | R10 = volume of channel C - fade out value
+    sub d                               ;; [1] |
+    jr nc,.+3                           ;; [2/3] |
+    xor a                               ;; [1] |
+    ld h,a                              ;; [1] |
+    ld a,l                              ;; [1] | R9 = volume of channel B - fade out value
+    sub d                               ;; [1] |
+    jr nc,.+3                           ;; [2/3] |
+    xor a                               ;; [1] |
+    ld l,a                              ;; [1] |
     inc c
     out (c),c
     exx

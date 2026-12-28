@@ -35,8 +35,32 @@
 //
 typedef enum { K_NOEVENT, K_RELEASED, K_PRESSED } TKeyStatus;
 
+// Fade out of the AKG Player: 0 = full volume, 16 = silence
+#define FADE_SILENCE    16
+#define FADE_FRAMES     6    // Frames (1/50 s) between 2 steps of an automatic fade
+
 // Playing sound
 u8 gPlaying;
+
+// Fade out state (set in main: initial values of globals are not guaranteed)
+u8 gFade;          // Current fade value
+i8 gFadeDir;       // Automatic fade: 1 = fade out, -1 = fade in, 0 = none
+u8 gFadeFrames;    // Frames elapsed since the last step of the automatic fade
+
+////////////////////////////////////////////////////////////////////////
+// Advances the automatic fade (called once per frame)
+//
+void updateFade(void)
+{
+    if (gFadeDir == 0 || ++gFadeFrames < FADE_FRAMES)
+        return;
+
+    gFadeFrames = 0;
+    gFade += gFadeDir;
+
+    if (gFade == 0 || gFade == FADE_SILENCE)
+        gFadeDir = 0;
+}
 
 ////////////////////////////////////////////////////////////////////////
 // Play Music on interruption 
@@ -49,7 +73,11 @@ void MusicInterruptHandler(void)
     if (sInterrupt == 1)
     {
         if (gPlaying)
-            cpct_PLY_AKG_Play();  
+        {
+            updateFade();
+            cpct_PLY_AKG_SetFadeOut(gFade);   // Fade applied by the next Play
+            cpct_PLY_AKG_Play();
+        }
     }
     else if (sInterrupt == 6)
     {        
@@ -86,31 +114,63 @@ TKeyStatus checkKeyEvent(cpct_keyID key, TKeyStatus *keystatus) {
 }
 
 ////////////////////////////////////////////////////////////////////////
+// Draws the current fade value on screen
+//
+void drawFade(u8 fade, u8* pvideomem)
+{
+    char text[] = "Fade out : 00 / 16";
+
+    // No division: the fade value is never above 16
+    if (fade >= 10) {
+        text[11] = '1';
+        fade -= 10;
+    }
+    text[12] = '0' + fade;
+    cpct_drawStringM2(text, pvideomem);
+}
+
+////////////////////////////////////////////////////////////////////////
 // MAIN: Arkos Tracker Music Example
 //    Keys:
 //       * SPACE - Start / Stop Music
 //       *   1   - Play a sound effect on Channel A
 //       *   2   - Play a sound effect on Channel C
+//       *   F   - Automatic fade out
+//       *   I   - Automatic fade in
+//       * Cursor Down / Up - Fade out / in step by step
 //
 void main(void) 
 {
-   TKeyStatus k_space, k_1, k_2;    // Status of the 3 Keys for this example (Space, 1, 2)
-   u8* pvideomem = CPCT_VMEM_START; // Pointer to video memory where next character will be drawn
+   TKeyStatus k_space, k_1, k_2;    // Status of the Keys for this example (Space, 1, 2)
+   TKeyStatus k_f, k_i, k_down, k_up; // Status of the fade Keys (F, I, Cursors)
+   u8* pvideomem;                   // Pointer to video memory where the fade value is drawn
+   u8  shownFade;                   // Fade value currently on screen
 
-   // All 3 keys are considered to be released at the start of the program
+   // All keys are considered to be released at the start of the program
    k_space = k_1 = k_2 = K_RELEASED;
+   k_f = k_i = k_down = k_up = K_RELEASED;
    gPlaying = 1;
+   gFade = 0;
+   gFadeDir = 0;
+   gFadeFrames = 0;
 
    // Initialize CPC
    cpct_disableFirmware();    // Disable firmware to prevent interaction
    cpct_setVideoMode(2);      // Set Mode 2 (640x200, 2 colours)
    cpct_setDrawCharM2(1, 0);  // Set Initial colours for drawCharM2 (Foreground/Background)
 
-   printf("ArkosTracker 3 demo.\r\n\r\nPress 'Space bar' to stop/play sound.\r\nPress '1' or '2' to play sound effect.");
+   printf("ArkosTracker 3 demo.\r\n\r\nPress 'Space bar' to stop/play sound.\r\nPress '1' or '2' to play sound effect.\r\nPress 'F' to fade out, 'I' to fade in.\r\nPress 'Cursor Down/Up' to fade by step.");
+
+   pvideomem = cpct_getScreenPtr(CPCT_VMEM_START, 0, 80);
+   shownFade = 0;
+   drawFade(shownFade, pvideomem);
    
    // Initialize the song to be played
    cpct_PLY_AKG_Init(g_music, 0);    // Initialize the music
    cpct_PLY_AKG_InitSoundEffects(effectsSoundEffects); // Initialize the sound effects
+
+   // Scan the keyboard once, so that no key is seen as pressed before the first interrupt
+   cpct_scanKeyboard_f();
 
     // Music is played on interrupt.
    cpct_setInterruptHandler(MusicInterruptHandler);
@@ -143,5 +203,34 @@ void main(void)
        {
            cpct_PLY_AKG_PlaySoundEffect(3, AT3_CHANNEL_A, 0);
        } 
+
+       // Automatic fade out / fade in
+       if ( checkKeyEvent(Key_F, &k_f) == K_RELEASED && gFade < FADE_SILENCE )
+           gFadeDir = 1;
+
+       if ( checkKeyEvent(Key_I, &k_i) == K_RELEASED && gFade > 0 )
+           gFadeDir = -1;
+
+       // Step by step fade (stops the automatic one)
+       if ( checkKeyEvent(Key_CursorDown, &k_down) == K_RELEASED )
+       {
+           gFadeDir = 0;
+           if (gFade < FADE_SILENCE)
+               gFade++;
+       }
+
+       if ( checkKeyEvent(Key_CursorUp, &k_up) == K_RELEASED )
+       {
+           gFadeDir = 0;
+           if (gFade > 0)
+               gFade--;
+       }
+
+       // Redraw the value only when it changes
+       if (gFade != shownFade)
+       {
+           shownFade = gFade;
+           drawFade(shownFade, pvideomem);
+       }
    }
 }

@@ -41,6 +41,7 @@ extern void cpct_PLY_AKG_Stop(void);
 extern void cpct_PLY_AKG_InitSoundEffects(void* sfx_song_data) __z88dk_fastcall;
 extern void cpct_PLY_AKG_PlaySoundEffect(u8 sfx_num, u8 channel, u16 volume) __z88dk_callee;
 extern void cpct_PLY_AKG_StopSoundEffectFromChannel(u8 channel) __z88dk_fastcall;
+extern void cpct_PLY_AKG_SetFadeOut(u8 value) __z88dk_fastcall;   // 0 = no fade, 16 = silence
 
 // Arkos AKM player functions
 extern void cpct_PLY_AKM_Init(void* songdata, u16 subSong) __z88dk_callee;
@@ -49,5 +50,6 @@ extern void cpct_PLY_AKM_Stop(void);
 extern void cpct_PLY_AKM_InitSoundEffects(void* sfx_song_data) __z88dk_fastcall;
 extern void cpct_PLY_AKM_PlaySoundEffect(u8 sfx_num, u8 channel, u16 volume) __z88dk_callee;
 extern void cpct_PLY_AKM_StopSoundEffectFromChannel(u8 channel) __z88dk_fastcall;
+extern void cpct_PLY_AKM_SetFadeOut(u8 value) __z88dk_fastcall;   // 0 = no fade, 16 = silence
 
 #endif

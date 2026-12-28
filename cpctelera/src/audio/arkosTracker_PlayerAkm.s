@@ -501,6 +501,33 @@ cpct_PLY_AKM_Stop_asm::
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
+;; Function: cpct_PLY_AKM_SetFadeOut
+;;
+;; Sets the fade out value, subtracted from the volume of the 3 channels (music and sound effects) by the next
+;; calls to cpct_PLY_AKM_Play. Make it change from frame to frame to fade in or out.
+;; A hardware sound (volume envelope) is played with a fixed volume while the value is not 0.
+;; The value is kept by cpct_PLY_AKM_Init: set it back to 0 to hear the next song.
+;;
+;; C Definition:
+;;    void cpct_PLY_AKM_SetFadeOut(u8 value) __z88dk_fastcall;
+;;
+;; Input Parameters (1 byte):
+;;    (1B L) value - 0 = full volume (no fade), 16 or more = silence
+;;
+;; Assembly call (Input parameters on registers):
+;;    > ld a, #value
+;;    > call cpct_PLY_AKM_SetFadeOut_asm
+;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+_cpct_PLY_AKM_SetFadeOut::
+    ld a,l                          ;; [1] A = value (__z88dk_fastcall)
+cpct_PLY_AKM_SetFadeOut_asm::
+    ld (PLY_AKM_FADEOUTVALUE),a     ;; [4] Write it in the code of the player
+    ret                             ;; [3]
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;
 ;; Function: cpct_PLY_AKM_Play
 ;;
 ;; Plays one frame of the song. It MUST have been initialized before.
@@ -616,6 +643,25 @@ PLY_AKM_TICKCOUNTERMANAGED: ld (PLY_AKM_TICKCOUNTER+1),a
     ld a,c
     call PLY_AKM_PLAYSOUNDEFFECTSSTREAM
 PLY_AKM_SENDPSG: ld sp,#PLY_AKM_TRACK3_DATA_END
+    ;; Fade out (Arkos Tracker 3.8): the value set by cpct_PLY_AKM_SetFadeOut is subtracted from the volume of
+    ;; the 3 channels (saturated at 0). Done after the sound effects have been mixed, so they are faded too
+PLY_AKM_FADEOUTVALUE = .+1
+    ld c,#0                             ;; [2] C = fade out value (self-modified)
+    ld a,(PLY_AKM_TRACK1_VOLUME)        ;; [4] | Channel A
+    sub c                               ;; [1] |
+    jr nc,.+3                           ;; [2/3] |
+    xor a                               ;; [1] |
+    ld (PLY_AKM_TRACK1_VOLUME),a        ;; [4] |
+    ld a,(PLY_AKM_TRACK2_VOLUME)        ;; [4] | Channel B
+    sub c                               ;; [1] |
+    jr nc,.+3                           ;; [2/3] |
+    xor a                               ;; [1] |
+    ld (PLY_AKM_TRACK2_VOLUME),a        ;; [4] |
+    ld a,(PLY_AKM_TRACK3_VOLUME)        ;; [4] | Channel C
+    sub c                               ;; [1] |
+    jr nc,.+3                           ;; [2/3] |
+    xor a                               ;; [1] |
+    ld (PLY_AKM_TRACK3_VOLUME),a        ;; [4] |
     ld bc,#63104
     ld a,#192
     ld de,#62710
