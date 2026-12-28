@@ -60,7 +60,8 @@ setting up tools, library and examples."
    echo "${COLOR_LIGHT_BLUE}  -sl | --slim"
    echo "${COLOR_CYAN}       Once everything is installed, removes the intermediate files generated \
 while building the tools: SDCC's build tree (hundreds of MB), the object files of the other \
-tools and the object files of the examples (their .dsk/.cdt/.cpr files are kept). The compressed sources of SDCC (sdcc-4.6.0.tar.gz) are kept, so SDCC can be rebuilt. The installed \
+tools and the object files of the examples (their .dsk/.cdt/.cpr files are kept). The compressed sources of SDCC (sdcc-4.6.0.tar.gz) are kept, so SDCC can be rebuilt. The Arkos \
+Tracker zips of the other systems are removed, the one of this system is kept. The installed \
 tools keep working."
    echo
    echo "${COLOR_LIGHT_BLUE}  -h | --help"
@@ -290,6 +291,62 @@ else
    AT3_TOOLS_EXT=
 fi
 
+# Arkos Tracker 3 is installed from the zip of the current system, in tools/ArkosTracker-3/zip:
+#   ArkosTracker-windows-<version>.zip, ArkosTracker-linux64-<version>.zip, ArkosTracker-macosx-<version>.zip
+# Only one version is kept there: to change it, replace the three zips. The content of the zip goes to
+# tools/ArkosTracker-3, its command line tools to tools/ArkosTracker-3/tools/<system>. It is extracted again
+# when the version changes or with --clean-reinstall (zip/ and cpctelera/ are never removed)
+function installArkosTracker {
+   local ZIPS VERSION TMP_DIR TOOLS_DIR
+   case "${AT3_TOOLS_OS}" in
+      windows) AT3_ZIP_SYSTEM=windows ;;
+      linux)   AT3_ZIP_SYSTEM=linux64 ;;
+      macos)   AT3_ZIP_SYSTEM=macosx  ;;
+   esac
+
+   ZIPS=("${CPCT_TOOLS_ARKOS_DIR}/zip/ArkosTracker-${AT3_ZIP_SYSTEM}-"*.zip)
+   if [[ ${#ZIPS[@]} -ne 1 || ! -f "${ZIPS[0]}" ]]; then
+      Error "There must be one (and only one) ArkosTracker-${AT3_ZIP_SYSTEM}-<version>.zip in '${CPCT_TOOLS_ARKOS_DIR}/zip'." 126
+   fi
+   VERSION=${ZIPS[0]##*-}
+   VERSION=${VERSION%.zip}
+   TOOLS_DIR="${CPCT_TOOLS_ARKOS_DIR}/tools/${AT3_TOOLS_OS}"
+
+   # Already installed for this system
+   if ! $CLEANREINSTALL && [[ "$(cat "${TOOLS_DIR}/.version" 2> /dev/null)" == "${VERSION}" ]]; then
+      return 0
+   fi
+
+   EnsureCommandAvailable unzip "Command 'unzip' is required to install Arkos Tracker 3. Please, install it and run setup again."
+
+   # Another version is installed: remove it, so that no file of it remains. The same version installed
+   # for another system (folder shared by Cygwin and WSL) is kept
+   if $CLEANREINSTALL || [[ "$(cat "${CPCT_TOOLS_ARKOS_DIR}/.version" 2> /dev/null)" != "${VERSION}" ]]; then
+      find "${CPCT_TOOLS_ARKOS_DIR}" -mindepth 1 -maxdepth 1 ! -name zip ! -name cpctelera -exec rm -rf {} +
+   fi
+
+   TMP_DIR="${CPCT_TOOLS_ARKOS_DIR}/.extract"
+   rm -rf "${TMP_DIR}"
+   unzip -q "${ZIPS[0]}" -d "${TMP_DIR}" || Error "Could not extract '${ZIPS[0]}'." 127
+   mkdir -p "${TOOLS_DIR}"
+   mv -f "${TMP_DIR}/ArkosTracker3/tools/"* "${TOOLS_DIR}/" && rmdir "${TMP_DIR}/ArkosTracker3/tools" &&
+      cp -Rpf "${TMP_DIR}/ArkosTracker3/." "${CPCT_TOOLS_ARKOS_DIR}/" ||
+      Error "Could not install Arkos Tracker ${VERSION} in '${CPCT_TOOLS_ARKOS_DIR}'." 127
+   rm -rf "${TMP_DIR}"
+
+   # A zip does not always keep the execution rights
+   chmod u+x "${TOOLS_DIR}/"*
+   chmod -f u+x "${CPCT_TOOLS_ARKOS_DIR}/ArkosTracker3.exe" "${CPCT_TOOLS_ARKOS_DIR}/ArkosTracker3" \
+                "${CPCT_TOOLS_ARKOS_DIR}/ArkosTracker3.app/Contents/MacOS/"*
+
+   echo "${VERSION}" > "${CPCT_TOOLS_ARKOS_DIR}/.version"
+   echo "${VERSION}" > "${TOOLS_DIR}/.version"
+}
+
+coloredMachineEcho "${COLOR_CYAN}" 0.005 "> Installing Arkos Tracker 3......."
+installArkosTracker
+drawOK
+
 AT3_TOOLS_DIR=${CPCT_TOOLS_ARKOS_DIR}/tools/${AT3_TOOLS_OS}
 if [[ -d "${AT3_TOOLS_DIR}" ]]; then
    for (( i = 0; i < ${#CPCT_EXECUTABLE_FILES[@]}; i++ )); do 
@@ -462,6 +519,10 @@ if $SLIM; then
    if ! make -C "${CPCT_EXAMPLES_DIR}" clean >> "${CPCT_EXAMPLES_BUILD_LOG}" 2>&1; then
       coloredMachineEcho "${COLOR_LIGHT_YELLOW}" 0.002 $'\n'"> Warning: could not clean the examples (see '${CPCT_EXAMPLES_BUILD_LOG}')."
    fi
+
+   ## Arkos Tracker 3 zips of the other systems. The one of this system is kept, to be able to reinstall
+   find "${CPCT_TOOLS_ARKOS_DIR}/zip" -maxdepth 1 -type f -name 'ArkosTracker-*.zip' \
+        ! -name "ArkosTracker-${AT3_ZIP_SYSTEM}-*.zip" -delete
 
    ## Installed tools must have survived the cleaning
    ensureExistsAndIsExecutable file "${CPCT_TOOLS_SDCC_DIR}/bin/sdcc"

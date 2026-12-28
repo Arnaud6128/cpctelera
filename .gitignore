@@ -56,3 +56,7 @@ printer.txt
 *.binamsdos
 *.binamsdos.log
 
+# Arkos Tracker 3 is installed by setup.sh from tools/ArkosTracker-3/zip
+cpctelera/tools/ArkosTracker-3/*
+!cpctelera/tools/ArkosTracker-3/zip/
+!cpctelera/tools/ArkosTracker-3/cpctelera/
