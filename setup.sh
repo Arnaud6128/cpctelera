@@ -60,8 +60,7 @@ setting up tools, library and examples."
    echo "${COLOR_LIGHT_BLUE}  -sl | --slim"
    echo "${COLOR_CYAN}       Once everything is installed, removes the intermediate files generated \
 while building the tools: SDCC's build tree (hundreds of MB), the object files of the other \
-tools and the object files of the examples (their .dsk/.cdt/.cpr files are kept). The compressed sources of SDCC (sdcc-4.6.0.tar.gz) are kept, so SDCC can be rebuilt. The Arkos \
-Tracker zips of the other systems are removed, the one of this system is kept. The installed \
+tools and the object files of the examples (their .dsk/.cdt/.cpr files are kept). The compressed sources of SDCC (sdcc-4.6.0.tar.gz) are kept, so SDCC can be rebuilt. The installed \
 tools keep working."
    echo
    echo "${COLOR_LIGHT_BLUE}  -h | --help"
@@ -519,10 +518,6 @@ if $SLIM; then
    if ! make -C "${CPCT_EXAMPLES_DIR}" clean >> "${CPCT_EXAMPLES_BUILD_LOG}" 2>&1; then
       coloredMachineEcho "${COLOR_LIGHT_YELLOW}" 0.002 $'\n'"> Warning: could not clean the examples (see '${CPCT_EXAMPLES_BUILD_LOG}')."
    fi
-
-   ## Arkos Tracker 3 zips of the other systems. The one of this system is kept, to be able to reinstall
-   find "${CPCT_TOOLS_ARKOS_DIR}/zip" -maxdepth 1 -type f -name 'ArkosTracker-*.zip' \
-        ! -name "ArkosTracker-${AT3_ZIP_SYSTEM}-*.zip" -delete
 
    ## Installed tools must have survived the cleaning
    ensureExistsAndIsExecutable file "${CPCT_TOOLS_SDCC_DIR}/bin/sdcc"
