@@ -32,7 +32,8 @@
 ;  there the first 256 bytes of the binary (this header: the reset and the boot) and, at PROG_ROM,
 ;  the program, linked at Z80CODELOC (RAM, at least PROG_ROM: checked by cfg/modules/cartridge.mk). The boot:
 ;    1. sets the CRTC (no firmware on a cartridge: standard 50 Hz screen at 0xC000)
-;    2. copies the program from the ROM to the RAM and jumps to init, in the RAM. The bank 0 holds PROG_MAX
+;    2. copies the program from the ROM to the RAM, disables the lower ROM (from a routine in the stack, as the
+;       ROM hides the RAM under 0x4000) and jumps to init, in the RAM. The bank 0 holds PROG_MAX
 ;       bytes of the program: if it is longer (the length is given by cpct_mkcart in image_len) the
 ;       boot copies PROG_MAX bytes and keeps the rest (on the stack) for init
 ;  init, that is in the program, then:
@@ -126,7 +127,18 @@ long_prog:
 	push	hl                      ;; bytes left for init (it takes them off the stack)
 	ld	hl, #PROG_ROM           ;; the program (or its first PROG_MAX bytes), from the ROM to the RAM
 	ldir
-	jp	init
+	;; The lower ROM must be disabled BEFORE the jump to the program: under 0x4000 the ROM hides the RAM that
+	;; has just been written. The instruction that disables it cannot stay in the ROM: a routine of 4 bytes
+	;; (out (c), c : jp (ix)) is pushed on the stack, in the RAM above the ROM, and run from there
+	ld	ix, #init               ;; where the routine jumps
+	ld	hl, #0xE9DD             ;; DD E9: jp (ix)
+	push	hl
+	ld	hl, #0x49ED             ;; ED 49: out (c), c
+	push	hl
+	ld	hl, #0
+	add	hl, sp                 ;; HL = address of the routine in the stack
+	ld	bc, #0x7F8D             ;; RMR: mode 1, lower and upper ROM disabled
+	jp	(hl)
 
 ;; Standard 50 Hz screen, 40 columns x 25 lines of characters, display at 0xC000
 crtc_regs:
@@ -150,10 +162,10 @@ crtc_regs:
 
 	.area   _CODE
 init:
-	;; Mode 1, lower and upper ROM disabled: the value of cpct_mode_rom_status (src/firmware), that the
-	;; functions cpct_enableXXXROM and cpct_setVideoMode use. The program runs in the RAM from here
-	ld	bc, #0x7F8D
-	out	(c), c
+	;; Mode 1, lower and upper ROM disabled (done by the routine of the boot): the value of cpct_mode_rom_status
+	;; (src/firmware), that the functions cpct_enableXXXROM and cpct_setVideoMode use. The program runs in the RAM
+	pop	hl                      ;; removes the routine from the stack (4 bytes)
+	pop	hl
 
 	;; Unlock the ASIC (same sequence as cpct_asicUnlock, that may be in the part of the program not copied yet)
 	ld	hl, #asic_code
