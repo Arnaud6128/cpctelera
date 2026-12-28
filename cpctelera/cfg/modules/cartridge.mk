@@ -119,5 +119,5 @@ $(CPR): $(BINFILE) $$(CART_ALL_FILES) cfg/cartridge.mk
 	    $(if $(CART_HEADER),-H "$(CART_HEADER)") -w "$(OBJDIR)/cart" $(CART_FILES_ARGS)
 	@$(call PRINT,$(PROJNAME),"Cartridge '$(CPR)' ready")
 
-OBJS2CLEAN += $(OBJDIR)/cart $(CPR)
+OBJS2CLEAN += $(OBJDIR)/cart
 endif
