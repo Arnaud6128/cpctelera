@@ -137,7 +137,7 @@ function enableMachineEchoSleep {
 }
 
 ## Welcome to CPCtelera
-##
+##  $1: (optional) version number, shown just below the logo
 function welcomeMessage {
    local DLY_T1=0.04
    local DLY_3D=0.002
@@ -154,6 +154,11 @@ function welcomeMessage {
    machineEcho $DLY_3D "/ /___/ ____/ /___/ /_/  __/ /  __/ /  / /_/ / /|  /  __/>  </ /_  "$'\n'
    machineEcho $DLY_3D "\\____/_/    \____/\__/\___/_/\\___/_/   \____/_/ |_/\\___/_/|_|\\__/  "$'\n'
                                                                    
+   if [ -n "$1" ]; then
+      echo -n "${COLOR_LIGHT_CYAN}"
+      machineEcho $DLY_T2 "Version $1"$'\n'
+   fi
+
    echo ${COLOR_LIGHT_BLUE}
    machineEcho $DLY_T2 "This setup script will help you configure CPCtelera in your system."
    echo

@@ -252,7 +252,9 @@ done
 ##   - Check required libraries installed
 ##
 clearScreen
-welcomeMessage
+## Version of CPCtelera (CRLF removed, in case the file has been edited on Windows)
+CPCT_VERSION=$(tr -d '\r\n' 2> /dev/null < "${CPCT_MAIN_DIR}/VERSION")
+welcomeMessage "${CPCT_VERSION}"
 stageMessage "1" "CPCtelera initial tests"
 
 # Check directory structure
