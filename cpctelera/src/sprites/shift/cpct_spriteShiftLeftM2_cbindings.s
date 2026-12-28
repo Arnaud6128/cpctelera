@@ -18,12 +18,16 @@
 ;;-------------------------------------------------------------------------------
 .module cpct_sprites
 
+.include "macros/cpct_undocumentedOpcodes.h.s"
+
 ;;
 ;; C bindings for <cpct_spriteShiftLeftM2>
 ;;
-;;   26 us, 12 bytes
+;;   30 us, 12 bytes
 ;;
 _cpct_spriteShiftLeftM2::
+   ld (restoreIX), ix  ;; [6] Save IX before using it
+
    ;; Get parameters from A and L registers and stack ((8 + 8) + (16 + 16) bits) with __sdcccall(1) convention
    ;; A = Width
    ;; L = Height
@@ -38,4 +42,6 @@ _cpct_spriteShiftLeftM2::
 
 .include /cpct_spriteShiftLeftM2.asm/
 
+restoreIX = .+2
+   ld    ix, #0000     ;; [4] Restore IX before returning
    ret                 ;; [3] Return to caller

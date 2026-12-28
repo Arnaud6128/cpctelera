@@ -58,63 +58,66 @@
 ;;
 ;; Details:
 ;;    In mode 2 a byte holds eight pixels: pixel 0 (the leftmost) in bit 7, pixel 1 in bit 6 ... and pixel 7 (the rightmost) in bit 0. The shifted sprite has one more byte per row, placed at the LEFT of the
-;; sprite: it holds the pixel that leaves the left border of the original first byte. The last byte of the shifted
-;; row holds the rightmost pixel of the last original byte. Drawing the shifted sprite one byte to the left of the place where
-;; the original sprite would have been drawn makes it appear one pixel to the left of it. For each shifted byte k of a row:
+;; sprite. Drawing the shifted sprite one byte to the left of the place where the original sprite would have been drawn
+;; makes it appear one pixel to the left of it. Each shifted byte holds the pixels 1 to 7 of the previous source byte,
+;; followed by the pixel 0 of the current one. For each shifted byte k of a row:
 ;;
 ;; (start code)
-;;    dst[k] = ((src[k-1] & 0x01) << 7) | (src[k] >> 1)    // k = 0..width, src[-1] = src[width] = 0
+;;    dst[k] = (src[k-1] << 1) | (src[k] >> 7)    // k = 0..width, src[-1] = src[width] = 0
 ;; (end code)
 ;;
-;;    Note that the bytes produced are the same as <cpct_spriteShiftRightM2> produces: shifting a sprite one pixel to the right
-;; and drawing it at byte X is the same as shifting it one pixel to the left and drawing it at byte X + 1. The two functions
-;; only differ in the point of view of the caller. Shifting a sprite twice does not lose any pixel but widens it two bytes (the
-;; result is the original sprite with an empty byte at each side), so it is better to move the drawing position one byte.
+;;    The bytes produced are NOT those of <cpct_spriteShiftRightM2>: with the extra byte at the left, moving one pixel
+;; to the left means moving 7 pixels to the right inside the shifted array. Shifting a sprite twice widens it two bytes,
+;; so the drawing position has to be moved one more byte to the left.
 ;;
 ;; Destroyed Register values:
-;;    AF, BC, DE, HL
+;;    C-bindings - AF, BC, DE, HL
+;;    ASM-bindings - AF, BC, DE, HL, IX
 ;;
 ;; Required memory:
-;;    C-bindings - 29 bytes
-;;  ASM-bindings - 23 bytes
+;;    C-bindings - 43 bytes
+;;  ASM-bindings - 29 bytes
 ;;
 ;; Time Measures:
 ;; (start code)
 ;;  Case       |  microSecs (us) = NOPs   |  CPU Cycles
 ;; ----------------------------------------------------------------------
-;;  Any size   |  (13 W + 13) H + 4       |  (52 W + 52) H + 16
-;;  W=4,H=16   |  1044                    |  4176
-;;  W=6,H=35   |  3189                    |  12756
-;;  W=16,H=64  |  14148                   |  56592
+;;  Any size   |  (17 W + 14) H + 6       |  (68 W + 56) H + 24
+;;  W=4,H=16   |  1318                    |  5272
+;;  W=6,H=35   |  4066                    |  16264
+;;  W=16,H=64  |  18310                   |  73240
 ;; ----------------------------------------------------------------------
 ;; (end code)
 ;;   *W* = *width*, *H* = *height* (estimated from the instruction timings: loop + setup, without the C binding)
-;;   Measured on a 6 x 35 bytes sprite: about 3400 NOPs
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-   ;; Set Up placeholder for the width (B is restored with it for each new row). C = Height is the row counter
+   ;; Set Up placeholder for the width (B is restored with it for each new row) and the row counter (IXH)
    ld    a, b             ;; [1] A = Width
    ld   (widthRestore), a ;; [4] Save it
+   ld__ixh_c              ;; [2] IXH = Height
 
 nextrow:
 widthRestore = .+1
    ld    b, #00           ;; [2] B = Width: counter of bytes to process in this row (00 is a placeholder)
-   or    a                ;; [1] Carry = 0: nothing to the left of the first byte
+   ld    c, #0            ;; [2] C = Previous source byte (nothing to the left of the first byte: 0)
 
 nextbyte:
    ld    a, (hl)          ;; [2] A = Source byte
-   rra                    ;; [1] A = (Carry << 7) | (A >> 1): the bit 0 of the previous byte enters at bit 7, the bit 0 of this one goes to Carry
-   ld   (de), a           ;; [2] Write the shifted byte in the destination (LD, INC and DJNZ do not change Carry)
+   rla                    ;; [1] Carry = pixel 0 of the source byte (its bit 7)
+   ld    a, c             ;; [1] A = Previous source byte (LD, INC and DJNZ do not change Carry)
+   rla                    ;; [1] A = (previous byte << 1) | Carry
+   ld   (de), a           ;; [2] Write the shifted byte in the destination
+   ld    c, (hl)          ;; [2] C = Source byte (previous byte for the next iteration)
    inc   hl               ;; [2] HL++ (next source byte)
    inc   de               ;; [2] DE++ (next destination byte)
    djnz  nextbyte         ;; [3/4] One byte less in this row: continue until the row is done
 
-   ;; Last byte of the shifted row: only the bit 0 of the last source byte remains (in Carry)
-   xor   a                ;; [1] A = 0 (LD does not change Carry)
-   rra                    ;; [1] A = Carry << 7
+   ;; Last byte of the shifted row: only the pixels 1 to 7 of the last source byte remain
+   ld    a, c             ;; [1] A = Last source byte
+   add   a, a             ;; [1] A = A << 1
    ld   (de), a           ;; [2] Write it as the extra byte of the row
    inc   de               ;; [2] DE++ (start of the next destination row)
 
-   dec   c                ;; [1] C-- (one row less)
+   dec__ixh               ;; [2] IXH-- (one row less)
    jr    nz, nextrow      ;; [2/3] Continue with the next row
 
    ;; Ret instruction provided by C/ASM bindings

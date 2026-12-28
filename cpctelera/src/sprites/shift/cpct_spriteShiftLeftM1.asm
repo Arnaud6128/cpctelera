@@ -58,40 +58,38 @@
 ;;
 ;; Details:
 ;;    In mode 1 a byte holds four pixels: pixel 0 (the leftmost) in bits 7 and 3, pixel 1 in bits 6 and 2, pixel 2 in bits 5 and 1, and pixel 3 (the rightmost) in bits 4 and 0. The shifted sprite has one more byte per row, placed at the LEFT of the
-;; sprite: it holds the pixel that leaves the left border of the original first byte. The last byte of the shifted
-;; row holds the rightmost pixel of the last original byte. Drawing the shifted sprite one byte to the left of the place where
-;; the original sprite would have been drawn makes it appear one pixel to the left of it. For each shifted byte k of a row:
+;; sprite. Drawing the shifted sprite one byte to the left of the place where the original sprite would have been drawn
+;; makes it appear one pixel to the left of it. Each shifted byte holds the pixels 1 to 3 of the previous source byte,
+;; followed by the pixel 0 of the current one. For each shifted byte k of a row:
 ;;
 ;; (start code)
-;;    dst[k] = ((src[k-1] & 0x11) << 3) | ((src[k] & 0xEE) >> 1)    // k = 0..width, src[-1] = src[width] = 0
+;;    dst[k] = ((src[k-1] & 0x77) << 1) | ((src[k] & 0x88) >> 3)    // k = 0..width, src[-1] = src[width] = 0
 ;; (end code)
 ;;
-;;    Note that the bytes produced are the same as <cpct_spriteShiftRightM1> produces: shifting a sprite one pixel to the right
-;; and drawing it at byte X is the same as shifting it one pixel to the left and drawing it at byte X + 1. The two functions
-;; only differ in the point of view of the caller. Shifting a sprite twice does not lose any pixel but widens it two bytes (the
-;; result is the original sprite with an empty byte at each side), so it is better to move the drawing position one byte.
+;;    The bytes produced are NOT those of <cpct_spriteShiftRightM1>: with the extra byte at the left, moving one pixel
+;; to the left means moving 3 pixels to the right inside the shifted array. Shifting a sprite twice widens it two bytes,
+;; so the drawing position has to be moved one more byte to the left.
 ;;
 ;; Destroyed Register values:
 ;;    C-bindings - AF, BC, DE, HL
 ;;    ASM-bindings - AF, BC, DE, HL, IX
 ;;
 ;; Required memory:
-;;    C-bindings - 58 bytes
-;;  ASM-bindings - 44 bytes
+;;    C-bindings - 55 bytes
+;;  ASM-bindings - 41 bytes
 ;;
 ;; Time Measures:
 ;; Time Measures:
 ;; (start code)
 ;;  Case       |  microSecs (us) = NOPs   |  CPU Cycles
 ;; ----------------------------------------------------------------------
-;;  Any size   |  (27 W + 18) H + 6       |  (108 W + 72) H + 24
-;;  W=4,H=16   |  2022                    |  8088
-;;  W=6,H=35   |  6306                    |  25224
-;;  W=16,H=64  |  28806                   |  115224
+;;  Any size   |  (27 W + 16) H + 6       |  (108 W + 64) H + 24
+;;  W=4,H=16   |  1990                    |  7960
+;;  W=6,H=35   |  6236                    |  24944
+;;  W=16,H=64  |  28678                   |  114712
 ;; ----------------------------------------------------------------------
 ;; (end code)
 ;;   *W* = *width*, *H* = *height* (estimated from the instruction timings: loop + setup, without the C binding)
-;;   Measured on a 6 x 35 bytes sprite: about 6700 NOPs
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
    ;; Set Up placeholder for the width (B is restored with it for each new row) and the row counter (IXH)
    ld  a, b              ;; [1] A = Width
@@ -104,28 +102,26 @@ widthRestore = .+1
    ld   c, #0            ;; [2] C = Previous source byte (nothing to the left of the first byte: 0)
 
 nextbyte:
-   ld   a, c             ;; [1] A = Previous source byte
-   and  #0x11            ;; [2] Keep its pixel 3 (bits 4 and 0)...
-   rlca                  ;; [1] ... and move it to the pixel 0 of this byte (bits 7 and 3): rotate left 3 times
-   rlca                  ;; [1]
-   rlca                  ;; [1]
-   ld__ixl_a             ;; [2] IXL = Pixel 0 of the shifted byte
    ld   a, (hl)          ;; [2] A = Source byte
-   ld   c, a             ;; [1] C = Source byte (previous byte for the next iteration)
-   and  #0xEE            ;; [2] Keep its pixels 0 to 2...
-   srl  a                ;; [2] ... and move them to the pixels 1 to 3
+   and  #0x88            ;; [2] Keep its pixel 0 (bits 7 and 3)...
+   rrca                  ;; [1] ... and move it to the pixel 3 (bits 4 and 0): rotate right 3 times
+   rrca                  ;; [1]
+   rrca                  ;; [1]
+   ld__ixl_a             ;; [2] IXL = Pixel 3 of the shifted byte
+   ld   a, c             ;; [1] A = Previous source byte
+   and  #0x77            ;; [2] Keep its pixels 1 to 3...
+   add  a, a             ;; [1] ... and move them to the pixels 0 to 2
    or__ixl               ;; [2] A = Shifted byte
    ld  (de), a           ;; [2] Write it in the destination
+   ld   c, (hl)          ;; [2] C = Source byte (previous byte for the next iteration)
    inc  hl               ;; [2] HL++ (next source byte)
    inc  de               ;; [2] DE++ (next destination byte)
    djnz nextbyte         ;; [3/4] One byte less in this row: continue until the row is done
 
-   ;; Last byte of the shifted row: only the pixel 3 of the last source byte remains
+   ;; Last byte of the shifted row: only the pixels 1 to 3 of the last source byte remain
    ld   a, c             ;; [1] A = Last source byte
-   and  #0x11            ;; [2] Keep its pixel 3...
-   rlca                  ;; [1] ... and move it to the pixel 0
-   rlca                  ;; [1]
-   rlca                  ;; [1]
+   and  #0x77            ;; [2] Keep its pixels 1 to 3...
+   add  a, a             ;; [1] ... and move them to the pixels 0 to 2
    ld  (de), a           ;; [2] Write it as the extra byte of the row
    inc  de               ;; [2] DE++ (start of the next destination row)
 

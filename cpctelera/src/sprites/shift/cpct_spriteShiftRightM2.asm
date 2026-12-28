@@ -108,7 +108,7 @@ nextbyte:
    djnz nextbyte          ;; [3/4] One byte less in this row: continue until the row is done
 
    ;; Last byte of the shifted row: only the bit 0 of the last source byte remains (in Carry)
-   xor   a, #0            ;; [1] A = 0
+   ld    a, #0            ;; [2] A = 0 (LD does not change Carry, XOR A would clear it)
    rra                    ;; [1] A = Carry << 7
    ld  (de), a            ;; [2] Write it as the extra byte of the row
    inc  de                ;; [2] DE++ (start of the next destination row)
