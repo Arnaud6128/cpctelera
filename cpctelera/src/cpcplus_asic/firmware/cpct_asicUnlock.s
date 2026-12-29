@@ -25,7 +25,7 @@
 ;;   Unlock ASIC by sending code sequence to CRTC
 ;;    
 ;; C Definition:
-;;    void cpct_asicUnlock();
+;;    void cpct_asicUnlock(void);
 ;;
 ;; Assembly call:
 ;;    > call cpct_asicUnlock_asm
@@ -34,13 +34,13 @@
 ;;    A, BC, HL, D
 ;;
 ;; Required memory:
-;;    13 bytes
+;;    36 bytes
 ;;
 ;; Time Measures:
 ;; (start code)
-;; Case |  microSecs(us)  | CPU Cycles
+;; Case |    NOP      | CPU Cycles
 ;; ------------------------------------
-;; Any  |   13+11*17=200  |    800
+;; Any  | 9+12*17=217 |    868
 ;; ------------------------------------
 ;; (end code)
 ;;
