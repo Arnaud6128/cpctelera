@@ -385,6 +385,10 @@ load_pair:
 ;;    Leading zero bits of |t_da| are skipped, so the loop runs only for its
 ;;    significant bits. Rounding to nearest: q++ when 2r >= D.
 ;; ----------------------------------------------------------------------------
+;; Entry used by <cpct_clipTriangle>: DE = t_e, BC = t_d, HL = t_da
+cpct_clipLine_intersect::
+    ld    (t_e), de               ;; [6] |
+    ld    (t_d), bc               ;; [6] |
 intersect:
     ld    a, h                    ;; [1] Save sign of t_da
     push  af                      ;; [4] |
@@ -495,10 +499,10 @@ md_one_add:
 ;; ----------------------------------------------------------------------------
 ;; Clipping rectangle (stored with the code: default = whole Mode 1 screen)
 ;; ----------------------------------------------------------------------------
-clip_xmin:  .dw 0              ;; Left bound (inclusive)
-clip_ymin:  .dw 0              ;; Top bound (inclusive)
-clip_xend:  .dw 320            ;; Right bound + 1
-clip_yend:  .dw 200            ;; Bottom bound + 1
+clip_xmin::  .dw 0             ;; Left bound (inclusive)
+clip_ymin::  .dw 0             ;; Top bound (inclusive)
+clip_xend::  .dw 320           ;; Right bound + 1
+clip_yend::  .dw 200           ;; Bottom bound + 1
 
 ;; ----------------------------------------------------------------------------
 ;; Working data: { pointer, value } entries for X0, Y0, X1, Y1 (in this order)
