@@ -15,7 +15,7 @@
 ;;  You should have received a copy of the GNU Lesser General Public License
 ;;  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 ;;-------------------------------------------------------------------------------
-.module cpct_bayeretry
+.module cpct_geometry
 
 .globl cpct_clipTriangle_asm
 .globl cpct_drawBayerPolygonM1_asm

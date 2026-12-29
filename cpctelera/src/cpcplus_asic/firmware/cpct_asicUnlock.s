@@ -34,13 +34,13 @@
 ;;    A, BC, HL, D
 ;;
 ;; Required memory:
-;;    36 bytes
+;;    35 bytes
 ;;
 ;; Time Measures:
 ;; (start code)
-;; Case |    NOP       | CPU Cycles
+;; Case |    NOP         | CPU Cycles
 ;; ------------------------------------
-;; Any  | 13+12*17=217 |    868
+;; Any  | 13+12*17-1=216 |    864
 ;; ------------------------------------
 ;; (end code)
 ;;
