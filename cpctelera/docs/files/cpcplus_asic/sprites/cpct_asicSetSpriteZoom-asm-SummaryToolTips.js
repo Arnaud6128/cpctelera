@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/sprites/cpct_asicSetSpriteZoom.asm",{145:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Set hardware sprite zoom for width and height</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/sprites/cpct_asicSetSpriteZoom.asm",{138:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Set hardware sprite zoom for width and height</div></div>"});

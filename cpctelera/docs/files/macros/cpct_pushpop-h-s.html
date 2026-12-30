@@ -8,21 +8,21 @@
 
 <script type="text/javascript">var q = window.location.search;if (q.startsWith("?Theme=")){var t = q.slice(7);var e = t.indexOf(";");if (e != -1){  t = t.slice(0, e);  }document.documentElement.classList.add(t + "Theme")}</script>
 
-<a name="Push-Pop_Macros"></a><a name="Topic345"></a><div class="CTopic TFile LAssembly first">
+<a name="Push-Pop_Macros"></a><a name="Topic347"></a><div class="CTopic TFile LAssembly first">
  <div class="CTitle">Push - Pop Macros</div>
  <div class="CBody"><p>Useful macros to simplify push-pop save/restore operations</p></div>
 </div>
 
-<a name="Macros"></a><a name="Topic346"></a><div class="CTopic TGroup LAssembly">
+<a name="Macros"></a><a name="Topic348"></a><div class="CTopic TGroup LAssembly">
  <div class="CTitle">Macros</div>
 </div>
 
-<a name="cpctm_push_RO,R1,R2,R3,R4,R5"></a><a name="Topic347"></a><div class="CTopic TMacro LAssembly">
+<a name="cpctm_push_RO,R1,R2,R3,R4,R5"></a><a name="Topic349"></a><div class="CTopic TMacro LAssembly">
  <div class="CTitle">cpctm_push RO, R1, R2, R3, R4, R5</div>
  <div class="CBody"><p>Pushes any given registers (up to 6) into the stack</p><div class="CHeading">ASM Definition</div><p>.macro &lt;cpctm_push&gt; R0, R1, R2, R3, R4, R5</p><div class="CHeading">Parameters</div><table class="CDefinitionList"><tr><td class="CDLEntry">R0-R5</td><td class="CDLDefinition"><p>Any number of 16-bit pushable registers, up to 6</p></td></tr></table><div class="CHeading">Details</div><p>This macro converts the list of 16-bit registers given as parameters into a list of 'push' operations to push all of them into the stack. The registers are pushed into the stack in the same order as they are given in the parameter list.&nbsp; The macro accepts any number of registers up to the maximum of 6 that are predefined as parameters. However, you may use it with 1, 2, 3, 4 or 5 registers as parameters. There is no need to give the 6 parameters: only those given will be considered.</p><div class="CHeading">Modified Registers</div><p>none</p><div class="CHeading">Required memory</div><p>1 byte per register given (2 if they are IX or IY)</p><div class="CHeading">Time Measures</div><pre class="CCode"> Case     | microSecs(us) | CPU Cycles<br />------------------------------------<br /> Per Reg  |       <span class="SHNumber">4</span>       |     <span class="SHNumber">16</span><br />------------------------------------<br /> Per IX/IY|       <span class="SHNumber">5</span>       |     <span class="SHNumber">20</span><br />------------------------------------</pre></div>
 </div>
 
-<a name="cpctm_pop_RO,R1,R2,R3,R4,R5"></a><a name="Topic348"></a><div class="CTopic TMacro LAssembly last">
+<a name="cpctm_pop_RO,R1,R2,R3,R4,R5"></a><a name="Topic350"></a><div class="CTopic TMacro LAssembly last">
  <div class="CTitle">cpctm_pop RO, R1, R2, R3, R4, R5</div>
  <div class="CBody"><p>Pops any given registers (up to 6) from the stack</p><div class="CHeading">ASM Definition</div><p>.macro &lt;cpctm_pop&gt; R0, R1, R2, R3, R4, R5</p><div class="CHeading">Parameters</div><table class="CDefinitionList"><tr><td class="CDLEntry">R0-R5</td><td class="CDLDefinition"><p>Any number of 16-bit pushable/popable registers, up to 6</p></td></tr></table><div class="CHeading">Details</div><p>This macro converts the list of 16-bit registers given as parameters into a list of 'pop' operations to pop all of them from the stack. The registers are poped in the same order as they are given in the parameter list.&nbsp; The macro accepts any number of registers up to the maximum of 6 that are predefined as parameters. However, you may use it with 1, 2, 3, 4 or 5 registers as parameters. There is no need to give the 6 parameters: only those given will be considered.</p><div class="CHeading">Modified Registers</div><p>R0, R1, R2, R3, R4, R5 (Those given as parameters are loaded from the stack)</p><div class="CHeading">Required memory</div><p>1 byte per register given (2 if they are IX or IY)</p><div class="CHeading">Time Measures</div><pre class="CCode"> Case     | microSecs(us) | CPU Cycles<br />------------------------------------<br /> Per Reg  |       <span class="SHNumber">3</span>       |     <span class="SHNumber">12</span><br />------------------------------------<br /> Per IX/IY|       <span class="SHNumber">5</span>       |     <span class="SHNumber">20</span><br />------------------------------------</pre></div>
 </div>

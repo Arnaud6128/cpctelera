@@ -1,1 +1,1 @@
-﻿NDFramePage.OnPageTitleLoaded("File2:cpct_pack","cpct_pack");NDSummary.OnSummaryLoaded("File2:cpct_pack",[["Bash","Bash"]],[["Files","File"]],[[10,0,0,"cpct_pack","cpct_pack"]]);
+﻿NDFramePage.OnPageTitleLoaded("File2:cpct_pack","cpct_pack");NDSummary.OnSummaryLoaded("File2:cpct_pack",[["Bash","Bash"]],[["Files","File"]],[[12,0,0,"cpct_pack","cpct_pack"]]);

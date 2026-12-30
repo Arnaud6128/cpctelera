@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:bitarray/cpct_get6Bits.asm",{62:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Returns the value ( [0-63] ) of a given group of 6 bits into an array</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:bitarray/cpct_get6Bits.asm",{64:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Returns the value ( [0-63] ) of a given group of 6 bits into an array</div></div>"});

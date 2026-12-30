@@ -8,93 +8,93 @@
 
 <script type="text/javascript">var q = window.location.search;if (q.startsWith("?Theme=")){var t = q.slice(7);var e = t.indexOf(";");if (e != -1){  t = t.slice(0, e);  }document.documentElement.classList.add(t + "Theme")}</script>
 
-<a name="Asic_video_Macros"></a><a name="Topic162"></a><div class="CTopic TSection LC first">
+<a name="Asic_video_Macros"></a><a name="Topic160"></a><div class="CTopic TSection LC first">
  <div class="CTitle">Asic video Macros (C)</div>
  <div class="CBody"><p>Useful Asic video related macros designed to be used in your C programs</p></div>
 </div>
 
-<a name="Macros"></a><a name="Topic163"></a><div class="CTopic TGroup LC">
+<a name="Macros"></a><a name="Topic161"></a><div class="CTopic TGroup LC">
  <div class="CTitle">Macros</div>
 </div>
 
-<a name="cpctm_asicColor"></a><a name="Topic164"></a><div class="CTopic TMacro LC">
+<a name="cpctm_asicColor"></a><a name="Topic162"></a><div class="CTopic TMacro LC">
  <div class="CTitle">cpctm_asicColor</div>
- <div class="CBody"><p>Convert component colors RGB in 12-bits format (0x0GRB)</p><div class="CHeading">C Definition</div><p>#define <a href="../../../index.html#File:cpcplus_asic/video/video.h:cpctm_asicColor" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,164);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpctm_asicColor</a> (<b>R</b>, <b>G</b>, <b>B</b>)</p><div class="CHeading">ASM Call</div><p>For asm programs, please refer to &lt;cpct_asicColor_asm&gt;</p><div class="CHeading">Parameters</div><table class="CDefinitionList"><tr><td class="CDLEntry">R, G, B</td><td class="CDLDefinition"><p>Red, Green and Blue components (only 4-bits LSB are used)</p></td></tr></table><div class="CHeading">Known limitations</div><ul><li><p>This macro will produce no-code when used with constant values. If any of the given values is a variable, it will produce calculation code. This code will be translated by C-compiler into ASM, and may be slower.</p></li></ul></div>
+ <div class="CBody"><p>Convert component colors RGB in 12-bits format (0x0GRB)</p><div class="CHeading">C Definition</div><p>#define <a href="../../../index.html#File:cpcplus_asic/video/video.h:cpctm_asicColor" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,162);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpctm_asicColor</a> (<b>R</b>, <b>G</b>, <b>B</b>)</p><div class="CHeading">ASM Call</div><p>For asm programs, please refer to &lt;cpct_asicColor_asm&gt;</p><div class="CHeading">Parameters</div><table class="CDefinitionList"><tr><td class="CDLEntry">R, G, B</td><td class="CDLDefinition"><p>Red, Green and Blue components (only 4-bits LSB are used)</p></td></tr></table><div class="CHeading">Known limitations</div><ul><li><p>This macro will produce no-code when used with constant values. If any of the given values is a variable, it will produce calculation code. This code will be translated by C-compiler into ASM, and may be slower.</p></li></ul></div>
 </div>
 
-<a name="cpctm_asicGet"></a><a name="Topic165"></a><div class="CTopic TMacro LC">
+<a name="cpctm_asicGet"></a><a name="Topic163"></a><div class="CTopic TMacro LC">
  <div class="CTitle">cpctm_asicGet&lt;RED/Green/Blue&gt;</div>
  <div class="CBody"><p>Extract color (R, G or B) component from 12-bits RGB format (0x0GRB)</p><div class="CHeading">C Definition</div><p>#define &lt;cpctm_asicGetRed&gt; (<b>RGB</b>) #define &lt;cpctm_asicGetGreen&gt; (<b>RGB</b>) #define &lt;cpctm_asicGetBlue&gt; (<b>RGB</b>)</p><div class="CHeading">Parameters</div><p>RGB 12-bits format (0x0GRB)</p><div class="CHeading">Known limitations</div><ul><li><p>This macro will produce no-code when used with constant values. If any of the given values is a variable, it will produce calculation code. This code will be translated by C-compiler into ASM, and may be slower.</p></li></ul></div>
 </div>
 
-<a name="Constants"></a><a name="Topic166"></a><div class="CTopic TGroup LC">
+<a name="Constants"></a><a name="Topic164"></a><div class="CTopic TGroup LC">
  <div class="CTitle">Constants</div>
 </div>
 
-<a name="ASIC_PALETTE_LOC"></a><a name="Topic167"></a><div class="CTopic TConstant LC">
+<a name="ASIC_PALETTE_LOC"></a><a name="Topic165"></a><div class="CTopic TConstant LC">
  <div class="CTitle">ASIC_PALETTE_LOC</div>
  <div class="CBody"><p>&lt;u16*&gt; pointer to ASIC Palette</p></div>
 </div>
 
-<a name="ASIC_BORDER_LOC"></a><a name="Topic168"></a><div class="CTopic TConstant LC">
+<a name="ASIC_BORDER_LOC"></a><a name="Topic166"></a><div class="CTopic TConstant LC">
  <div class="CTitle">ASIC_BORDER_LOC</div>
  <div class="CBody"><p>&lt;u16*&gt; pointer to ASIC Border color</p></div>
 </div>
 
-<a name="ASIC_SPRITE_PALETTE_LOC"></a><a name="Topic169"></a><div class="CTopic TConstant LC">
+<a name="ASIC_SPRITE_PALETTE_LOC"></a><a name="Topic167"></a><div class="CTopic TConstant LC">
  <div class="CTitle">ASIC_SPRITE_PALETTE_LOC</div>
  <div class="CBody"><p>&lt;u16*&gt; pointer to ASIC Sprite Hardware palette</p></div>
 </div>
 
-<a name="ASIC_SSCR_ADRESS"></a><a name="Topic170"></a><div class="CTopic TConstant LC">
+<a name="ASIC_SSCR_ADRESS"></a><a name="Topic168"></a><div class="CTopic TConstant LC">
  <div class="CTitle">ASIC_SSCR_ADRESS</div>
  <div class="CBody"><p>&lt;u8*&gt; pointer to ASIC SSCR</p></div>
 </div>
 
-<a name="Macros(2)"></a><a name="Topic171"></a><div class="CTopic TGroup LC">
+<a name="Macros(2)"></a><a name="Topic169"></a><div class="CTopic TGroup LC">
  <div class="CTitle">Macros</div>
 </div>
 
-<a name="cpctm_asicSSCRHoriz"></a><a name="Topic172"></a><div class="CTopic TMacro LC">
+<a name="cpctm_asicSSCRHoriz"></a><a name="Topic170"></a><div class="CTopic TMacro LC">
  <div class="CTitle">cpctm_asicSSCRHoriz</div>
- <div class="CBody"><p>Apply horizontal offset to SSCR</p><div class="CHeading">C Definition</div><p>#define <a href="../../../index.html#File:cpcplus_asic/video/video.h:cpctm_asicSSCRHoriz" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,172);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpctm_asicSSCRHoriz</a> (SSCR_VALUE, HORIZONTAL_VALUE)</p></div>
+ <div class="CBody"><p>Apply horizontal offset to SSCR</p><div class="CHeading">C Definition</div><p>#define <a href="../../../index.html#File:cpcplus_asic/video/video.h:cpctm_asicSSCRHoriz" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,170);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpctm_asicSSCRHoriz</a> (SSCR_VALUE, HORIZONTAL_VALUE)</p></div>
 </div>
 
-<a name="cpctm_asicSSCRVert"></a><a name="Topic173"></a><div class="CTopic TMacro LC">
+<a name="cpctm_asicSSCRVert"></a><a name="Topic171"></a><div class="CTopic TMacro LC">
  <div class="CTitle">cpctm_asicSSCRVert</div>
- <div class="CBody"><p>Apply vertical offset to SSCR</p><div class="CHeading">C Definition</div><p>#define <a href="../../../index.html#File:cpcplus_asic/video/video.h:cpctm_asicSSCRVert" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,173);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpctm_asicSSCRVert</a> (SSCR_VALUE, VERTICAL_VALUE)</p></div>
+ <div class="CBody"><p>Apply vertical offset to SSCR</p><div class="CHeading">C Definition</div><p>#define <a href="../../../index.html#File:cpcplus_asic/video/video.h:cpctm_asicSSCRVert" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,171);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpctm_asicSSCRVert</a> (SSCR_VALUE, VERTICAL_VALUE)</p></div>
 </div>
 
-<a name="cpctm_asicSSCRBorder"></a><a name="Topic174"></a><div class="CTopic TMacro LC">
+<a name="cpctm_asicSSCRBorder"></a><a name="Topic172"></a><div class="CTopic TMacro LC">
  <div class="CTitle">cpctm_asicSSCRBorder</div>
- <div class="CBody"><p>Hide or show border during scrolling</p><div class="CHeading">C Definition</div><p>#define <a href="../../../index.html#File:cpcplus_asic/video/video.h:cpctm_asicSSCRBorder" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,174);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpctm_asicSSCRBorder</a> (SSCR_VALUE, HIDE_BORDER)</p></div>
+ <div class="CBody"><p>Hide or show border during scrolling</p><div class="CHeading">C Definition</div><p>#define <a href="../../../index.html#File:cpcplus_asic/video/video.h:cpctm_asicSSCRBorder" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,172);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpctm_asicSSCRBorder</a> (SSCR_VALUE, HIDE_BORDER)</p></div>
 </div>
 
-<a name="Constants(2)"></a><a name="Topic175"></a><div class="CTopic TGroup LC">
+<a name="Constants(2)"></a><a name="Topic173"></a><div class="CTopic TGroup LC">
  <div class="CTitle">Constants</div>
 </div>
 
-<a name="ASIC_SCROLL_MODE0"></a><a name="Topic176"></a><div class="CTopic TConstant LC">
+<a name="ASIC_SCROLL_MODE0"></a><a name="Topic174"></a><div class="CTopic TConstant LC">
  <div class="CTitle">ASIC_SCROLL_MODE0</div>
  <div class="CBody"><p>Pixel offset for pixel scroll horizontal in mode0</p></div>
 </div>
 
-<a name="ASIC_SCROLL_MODE1"></a><a name="Topic177"></a><div class="CTopic TConstant LC">
+<a name="ASIC_SCROLL_MODE1"></a><a name="Topic175"></a><div class="CTopic TConstant LC">
  <div class="CTitle">ASIC_SCROLL_MODE1</div>
  <div class="CBody"><p>Pixel offset for pixel scroll horizontal in mode1</p></div>
 </div>
 
-<a name="ASIC_SCROLL_MODE2"></a><a name="Topic178"></a><div class="CTopic TConstant LC">
+<a name="ASIC_SCROLL_MODE2"></a><a name="Topic176"></a><div class="CTopic TConstant LC">
  <div class="CTitle">ASIC_SCROLL_MODE2</div>
  <div class="CBody"><p>Pixel offset for pixel scroll horizontal in mode2</p></div>
 </div>
 
-<a name="ASIC_SCROLL_HIDE_BORDER"></a><a name="Topic179"></a><div class="CTopic TConstant LC">
+<a name="ASIC_SCROLL_HIDE_BORDER"></a><a name="Topic177"></a><div class="CTopic TConstant LC">
  <div class="CTitle">ASIC_SCROLL_HIDE_BORDER</div>
  <div class="CBody"><p>Hide border during scrolling to use with macro cpctm_asicSSCRBorder</p></div>
 </div>
 
-<a name="ASIC_SCROLL_RESET_BORDER"></a><a name="Topic180"></a><div class="CTopic TConstant LC last">
+<a name="ASIC_SCROLL_RESET_BORDER"></a><a name="Topic178"></a><div class="CTopic TConstant LC last">
  <div class="CTitle">ASIC_SCROLL_RESET_BORDER</div>
  <div class="CBody"><p>Reset border during scrolling to use with macro cpctm_asicSSCRBorder</p></div>
 </div>

@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:bitarray/cpct_set4Bits.asm",{37:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Sets the value of a selected group of 4 bits (nibble) into a bitarray to [0-15]</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:bitarray/cpct_set4Bits.asm",{54:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Sets the value of a selected group of 4 bits (nibble) into a bitarray to [0-15]</div></div>"});

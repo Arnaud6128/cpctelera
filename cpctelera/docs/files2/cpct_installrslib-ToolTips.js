@@ -1,1 +1,1 @@
-﻿NDContentPage.OnToolTipsLoaded({13:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">Installs and configures CPCRSLib to be used together with CPCtelera</div></div>"});
+﻿NDContentPage.OnToolTipsLoaded({10:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">Installs and configures CPCRSLib to be used together with CPCtelera</div></div>"});

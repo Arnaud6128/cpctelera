@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/cartridge/cpct_isPicoGxPresent.s",{126:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Detects the save channel of a PicoGX cartridge</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/cartridge/cpct_isPicoGxPresent.s",{118:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Detects the save channel of a PicoGX cartridge</div></div>"});

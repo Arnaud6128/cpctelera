@@ -1,1 +1,1 @@
-﻿NDContentPage.OnToolTipsLoaded({266:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Returns whether the maskable interrupts of the CPU are enabled (EI) or disabled (DI).</div></div>"});
+﻿NDContentPage.OnToolTipsLoaded({271:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Returns whether the maskable interrupts of the CPU are enabled (EI) or disabled (DI).</div></div>"});

@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/video/cpct_asicSetSpritePalColour.asm",{186:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Change one colour in the Hardware sprites palette</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/video/cpct_asicSetSpritePalColour.asm",{182:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Change one colour in the Hardware sprites palette</div></div>"});

@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:sprites/flipping/cpct_hflipSpriteM2_r.asm",{734:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Horizontally flips a sprite, encoded in screen pixel format, <b>mode 2</b> (ROM-friendly version).</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:sprites/flipping/cpct_hflipSpriteM2_r.asm",{738:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Horizontally flips a sprite, encoded in screen pixel format, <b>mode 2</b> (ROM-friendly version).</div></div>"});

@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:sprites/colorReplace/M1/cpct_drawSpriteColorizeM1.asm",{630:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Directly replace a color and draw a sprite to video memory.</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:sprites/colorReplace/M1/cpct_drawSpriteColorizeM1.asm",{624:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Directly replace a color and draw a sprite to video memory.</div></div>"});

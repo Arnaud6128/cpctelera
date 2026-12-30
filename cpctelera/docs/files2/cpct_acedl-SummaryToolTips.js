@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File2:cpct_acedl",{15:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">This script helps to launch a DSK, a SNA or a cartridge (CPR) in Ace-DL from the command line.</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File2:cpct_acedl",{17:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">This script helps to launch a DSK, a SNA or a cartridge (CPR) in Ace-DL from the command line.</div></div>"});

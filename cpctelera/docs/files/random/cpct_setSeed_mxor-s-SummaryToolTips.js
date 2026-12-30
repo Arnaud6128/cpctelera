@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:random/cpct_setSeed_mxor.s",{556:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Sets the new 32-bits seed value for Marsaglia\'s XOR-shift random number generator.</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:random/cpct_setSeed_mxor.s",{549:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Sets the new 32-bits seed value for Marsaglia\'s XOR-shift random number generator.</div></div>"});

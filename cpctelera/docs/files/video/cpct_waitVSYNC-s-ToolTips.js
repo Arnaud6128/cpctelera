@@ -1,1 +1,1 @@
-﻿NDContentPage.OnToolTipsLoaded({856:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Waits until CRTC produces vertical synchronization signal (VSYNC) and returns.</div></div>"});
+﻿NDContentPage.OnToolTipsLoaded({858:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Waits until CRTC produces vertical synchronization signal (VSYNC) and returns.</div></div>"});

@@ -1,1 +1,1 @@
-﻿NDFramePage.OnPageTitleLoaded("File:sprites/clip/clip.h","clip.h");NDSummary.OnSummaryLoaded("File:sprites/clip/clip.h",[["C/C++","C"]],[["Sections","Section"]],[[594,0,0,"Clip sprite","Clip_sprite"]]);
+﻿NDFramePage.OnPageTitleLoaded("File:sprites/clip/clip.h","clip.h");NDSummary.OnSummaryLoaded("File:sprites/clip/clip.h",[["C/C++","C"]],[["Sections","Section"]],[[592,0,0,"Clip sprite","Clip_sprite"]]);

@@ -1,1 +1,1 @@
-﻿NDFramePage.OnPageTitleLoaded("File:memutils/cpct_memcpy.asm","cpct_memcpy.asm");NDSummary.OnSummaryLoaded("File:memutils/cpct_memcpy.asm",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[536,0,1,"Functions","Functions"],[537,0,0,"cpct_memcpy","cpct_memcpy"]]);
+﻿NDFramePage.OnPageTitleLoaded("File:memutils/cpct_memcpy.asm","cpct_memcpy.asm");NDSummary.OnSummaryLoaded("File:memutils/cpct_memcpy.asm",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[522,0,1,"Functions","Functions"],[523,0,0,"cpct_memcpy","cpct_memcpy"]]);

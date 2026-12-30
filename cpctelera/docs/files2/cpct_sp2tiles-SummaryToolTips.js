@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File2:cpct_sp2tiles",{6:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">Cuts up a big sprite into smaller tiles</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File2:cpct_sp2tiles",{9:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">Cuts up a big sprite into smaller tiles</div></div>"});

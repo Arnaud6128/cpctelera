@@ -1,1 +1,1 @@
-﻿NDContentPage.OnToolTipsLoaded({16:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">Script for converting binary files to C arrays</div></div>"});
+﻿NDContentPage.OnToolTipsLoaded({14:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">Script for converting binary files to C arrays</div></div>"});

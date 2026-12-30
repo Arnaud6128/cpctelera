@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:sprites/blending/sprite_types.h",{583:"<div class=\"NDToolTip TEnumeration LC\"><div class=\"TTSummary\">Enumerates all blending modes for cpct_drawSpriteBlended.</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:sprites/blending/sprite_types.h",{585:"<div class=\"NDToolTip TEnumeration LC\"><div class=\"TTSummary\">Enumerates all blending modes for cpct_drawSpriteBlended.</div></div>"});

@@ -8,11 +8,11 @@
 
 <script type="text/javascript">var q = window.location.search;if (q.startsWith("?Theme=")){var t = q.slice(7);var e = t.indexOf(";");if (e != -1){  t = t.slice(0, e);  }document.documentElement.classList.add(t + "Theme")}</script>
 
-<a name="Functions"></a><a name="Topic187"></a><div class="CTopic TGroup LAssembly first">
+<a name="Functions"></a><a name="Topic197"></a><div class="CTopic TGroup LAssembly first">
  <div class="CTitle">Functions</div>
 </div>
 
-<a name="cpct_asicSetScrollHoriz"></a><a name="Topic188"></a><div class="CTopic TFunction LAssembly last">
+<a name="cpct_asicSetScrollHoriz"></a><a name="Topic198"></a><div class="CTopic TFunction LAssembly last">
  <div class="CTitle">cpct_asicSetScrollHoriz</div>
  <div class="CBody"><p>Scroll horizontally screen per pixel</p><div class="CHeading">C Definition</div><p>void cpct_asicSetScrollHoriz(&lt;u8&gt; <b>scroll_horiz</b>) __z88dk_fastcall;</p><div class="CHeading">Assembly call</div><pre class="CText">call cpct_asicSetScrollHoriz_asm</pre><div class="CHeading">Input Parameters (1 Bytes)</div><table class="CDefinitionList"><tr><td class="CDLEntry">(1B L) scroll_horiz</td><td class="CDLDefinition"><p>in bits (max 15 because 4-Bits value)</p></td></tr></table><div class="CHeading">Parameter Restrictions</div><p>Offset of one pixel is according to mode :</p><ul><li><p>MODE0 : 4 bits (ASIC_SCROLL_MODE0)</p></li><li><p>MODE1 : 2 bits (ASIC_SCROLL_MODE1)</p></li><li><p>MODE2 : 1 bits (ASIC_SCROLL_MODE2)</p></li></ul><div class="CHeading">Requirements and limitations</div><ul><li><p>The functions <b>cpct_asicUnlock</b> and <b>cpct_asicPageConnect</b> must be called before using this function.</p></li><li><p>The Asic registers are paged from 0x4000 to 0x7FFF <b>beware</b> the code located in this area will be hidden.</p></li><li><p>Asic page can be disconnected with <b>cpct_asicPageDisconnect</b> function to recover code at 0x4000 to 0x7FFF.</p></li></ul><div class="CHeading">Destroyed Register values</div><p>A, D, L</p><div class="CHeading">Required memory</div><p>C-binding&nbsp; - 0 bytes ASM-binding - 0 bytes</p><div class="CHeading">Time Measures</div><pre class="CCode">Case       | microSecs(us) | CPU Cycles<br />----------------------------------------<br />Any        |     <span class="SHNumber">12</span>        |    <span class="SHNumber">48</span><br />Asm saving |     <span class="SHNumber">0</span>         |    <span class="SHNumber">0</span><br />----------------------------------------</pre></div>
 </div>

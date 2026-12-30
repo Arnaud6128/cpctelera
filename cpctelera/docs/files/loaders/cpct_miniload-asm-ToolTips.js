@@ -1,1 +1,1 @@
-﻿NDContentPage.OnToolTipsLoaded({350:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Load a binary block of data from cassette and copy it to a given place in memory. Pulse length of data bytes must be 740T (1T = 1/3500000s)</div></div>"});
+﻿NDContentPage.OnToolTipsLoaded({346:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Load a binary block of data from cassette and copy it to a given place in memory. Pulse length of data bytes must be 740T (1T = 1/3500000s)</div></div>"});

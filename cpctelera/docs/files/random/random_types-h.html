@@ -8,18 +8,18 @@
 
 <script type="text/javascript">var q = window.location.search;if (q.startsWith("?Theme=")){var t = q.slice(7);var e = t.indexOf(";");if (e != -1){  t = t.slice(0, e);  }document.documentElement.classList.add(t + "Theme")}</script>
 
-<a name="Defined_Types"></a><a name="Topic550"></a><div class="CTopic TSection LC first">
+<a name="Defined_Types"></a><a name="Topic541"></a><div class="CTopic TSection LC first">
  <div class="CTitle">Defined Types</div>
  <div class="CBody"><p>Types defined to be used with pseudo-random generator functions</p></div>
 </div>
 
-<a name="Types"></a><a name="Topic551"></a><div class="CTopic TGroup LC">
+<a name="Types"></a><a name="Topic542"></a><div class="CTopic TGroup LC">
  <div class="CTitle">Types</div>
 </div>
 
-<a name="GLFSR16_TAPSET"></a><a name="Topic552"></a><div class="CTopic TEnumeration LC last">
+<a name="GLFSR16_TAPSET"></a><a name="Topic543"></a><div class="CTopic TEnumeration LC last">
  <div class="CTitle">GLFSR16_TAPSET</div>
- <div class="CBody"><p>This enumeration hold sets of valid TAPS for generating complete pseudo-random sequences using 16-bits Galois LFSR method. There are 1024 different TAP sets (GLFSR16_TAPSET_YYYY, with YYYY ranging from 0000 to 1023), each of them defining a different traversal order for the pseudo-random number generator. All these 1024 traversal orders are guaranteed to generate sequences of 65535 pseudo-random numbers without repetition.</p><p>Use this TAPSETS along with the function <a href="../../index.html#File:random/cpct_setSeed_glfsr.s:cpct_setSeed_glfsr16" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,558);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpct_setSeed_glfsr16</a> to select the traversal order for the 16-bits G-LFSR pseudo-random number generator. Default one is GLFSR16_TAPSET_1023. An example of setting a new traversal tapset could be this one:</p><pre class="CCode"><span class="SHComment">// Set TAPSET 0020 as new traversal order for the pseudo-random</span><br /><span class="SHComment">// number generator based on 16-bits Galois LFSR method.</span><br />cpct_setSeed_glfsr16(GLFSR16_TAPSET_0020);</pre></div>
+ <div class="CBody"><p>This enumeration hold sets of valid TAPS for generating complete pseudo-random sequences using 16-bits Galois LFSR method. There are 1024 different TAP sets (GLFSR16_TAPSET_YYYY, with YYYY ranging from 0000 to 1023), each of them defining a different traversal order for the pseudo-random number generator. All these 1024 traversal orders are guaranteed to generate sequences of 65535 pseudo-random numbers without repetition.</p><p>Use this TAPSETS along with the function <a href="../../index.html#File:random/cpct_setSeed_glfsr.s:cpct_setSeed_glfsr16" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,553);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpct_setSeed_glfsr16</a> to select the traversal order for the 16-bits G-LFSR pseudo-random number generator. Default one is GLFSR16_TAPSET_1023. An example of setting a new traversal tapset could be this one:</p><pre class="CCode"><span class="SHComment">// Set TAPSET 0020 as new traversal order for the pseudo-random</span><br /><span class="SHComment">// number generator based on 16-bits Galois LFSR method.</span><br />cpct_setSeed_glfsr16(GLFSR16_TAPSET_0020);</pre></div>
 </div>
 
 </body></html>

@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File2:cpct_tmx2csv",{8:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">Script for generating csv files with maps defined in tmx files (from tiled map editor).</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File2:cpct_tmx2csv",{5:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">Script for generating csv files with maps defined in tmx files (from tiled map editor).</div></div>"});

@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:random/cpct_restoreState_mxor_u8.s",{564:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Restores internal index state of Marsaglia\'s XORShift 8-bits generator.</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:random/cpct_restoreState_mxor_u8.s",{555:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Restores internal index state of Marsaglia\'s XORShift 8-bits generator.</div></div>"});

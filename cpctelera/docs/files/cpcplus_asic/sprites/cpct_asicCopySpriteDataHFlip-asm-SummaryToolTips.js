@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/sprites/cpct_asicCopySpriteDataHFlip.asm",{159:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Copies an array of sprite data to a hardware sprite, flipped horizontally (left / right)</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/sprites/cpct_asicCopySpriteDataHFlip.asm",{153:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Copies an array of sprite data to a hardware sprite, flipped horizontally (left / right)</div></div>"});

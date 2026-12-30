@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:geometry/cpct_clipLine.s",{327:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Sets the clipping rectangle used by cpct_clipLine. Bounds are inclusive.</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:geometry/cpct_clipLine.s",{327:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Sets the clipping rectangle used by cpct_clipLine and cpct_clipTriangle.&nbsp; Bounds are inclusive.</div></div>"});

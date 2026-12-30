@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/video/cpct_asicColor.asm",{198:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Convert RGB to asic colour</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/video/cpct_asicColor.asm",{196:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Convert RGB to asic colour</div></div>"});

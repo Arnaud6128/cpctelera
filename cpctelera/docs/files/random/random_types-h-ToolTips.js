@@ -1,1 +1,1 @@
-﻿NDContentPage.OnToolTipsLoaded({558:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Sets machine state (seed) for 16-bits Galois Linear-Feedback Shift Register pseudo-random number generator.</div></div>"});
+﻿NDContentPage.OnToolTipsLoaded({553:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Sets machine state (seed) for 16-bits Galois Linear-Feedback Shift Register pseudo-random number generator.</div></div>"});

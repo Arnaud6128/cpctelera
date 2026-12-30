@@ -1,1 +1,1 @@
-﻿NDFramePage.OnPageTitleLoaded("File2:cpct_tmx2csv","cpct_tmx2csv");NDSummary.OnSummaryLoaded("File2:cpct_tmx2csv",[["Bash","Bash"]],[["Files","File"]],[[8,0,0,"cpct_tmx2csv","cpct_tmx2csv"]]);
+﻿NDFramePage.OnPageTitleLoaded("File2:cpct_tmx2csv","cpct_tmx2csv");NDSummary.OnSummaryLoaded("File2:cpct_tmx2csv",[["Bash","Bash"]],[["Files","File"]],[[5,0,0,"cpct_tmx2csv","cpct_tmx2csv"]]);

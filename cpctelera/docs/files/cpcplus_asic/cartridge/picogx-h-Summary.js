@@ -1,1 +1,1 @@
-﻿NDFramePage.OnPageTitleLoaded("File:cpcplus_asic/cartridge/picogx.h","picogx.h");NDSummary.OnSummaryLoaded("File:cpcplus_asic/cartridge/picogx.h",[["C/C++","C"]],[["Groups","Group"]],[[112,0,0,"Save of the PicoGX cartridge (firmware 1.0.5 and above)","Save_of_the_PicoGX_cartridge"]]);
+﻿NDFramePage.OnPageTitleLoaded("File:cpcplus_asic/cartridge/picogx.h","picogx.h");NDSummary.OnSummaryLoaded("File:cpcplus_asic/cartridge/picogx.h",[["C/C++","C"]],[["Groups","Group"]],[[110,0,0,"Save of the PicoGX cartridge (firmware 1.0.5 and above)","Save_of_the_PicoGX_cartridge"]]);

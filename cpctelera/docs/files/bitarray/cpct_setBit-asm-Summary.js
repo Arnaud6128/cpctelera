@@ -1,1 +1,1 @@
-﻿NDFramePage.OnPageTitleLoaded("File:bitarray/cpct_setBit.asm","cpct_setBit.asm");NDSummary.OnSummaryLoaded("File:bitarray/cpct_setBit.asm",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[38,0,1,"Functions","Functions"],[39,0,0,"cpct_setBit","cpct_setBit"]]);
+﻿NDFramePage.OnPageTitleLoaded("File:bitarray/cpct_setBit.asm","cpct_setBit.asm");NDSummary.OnSummaryLoaded("File:bitarray/cpct_setBit.asm",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[55,0,1,"Functions","Functions"],[56,0,0,"cpct_setBit","cpct_setBit"]]);

@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File2:cpct_installrslib",{13:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">Installs and configures CPCRSLib to be used together with CPCtelera</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File2:cpct_installrslib",{10:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">Installs and configures CPCRSLib to be used together with CPCtelera</div></div>"});

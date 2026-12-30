@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/firmware/cpct_asicPageConnect.s",{134:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Connect Asic Page to get access to Asic registers and memory</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/firmware/cpct_asicPageConnect.s",{136:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Connect Asic Page to get access to Asic registers and memory</div></div>"});

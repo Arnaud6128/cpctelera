@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File2:cpct_pack",{10:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">Script for generating packed files by compressing a group of files into a single one.</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File2:cpct_pack",{12:"<div class=\"NDToolTip TFile LBash\"><div class=\"TTSummary\">Script for generating packed files by compressing a group of files into a single one.</div></div>"});

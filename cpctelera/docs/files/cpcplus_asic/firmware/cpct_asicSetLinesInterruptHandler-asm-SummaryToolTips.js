@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/firmware/cpct_asicSetLinesInterruptHandler.asm",{136:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Define lines raster interrupt with a user provided function as new interrupt handler.</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/firmware/cpct_asicSetLinesInterruptHandler.asm",{132:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Define lines raster interrupt with a user provided function as new interrupt handler.</div></div>"});

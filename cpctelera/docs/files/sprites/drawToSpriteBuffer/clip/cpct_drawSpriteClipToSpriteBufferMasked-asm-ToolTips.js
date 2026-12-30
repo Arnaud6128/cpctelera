@@ -1,1 +1,1 @@
-﻿NDContentPage.OnToolTipsLoaded({680:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Draws a clipped, masked sprite into a sprite buffer.</div></div>"});
+﻿NDContentPage.OnToolTipsLoaded({678:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Draws a clipped, masked sprite into a sprite buffer.</div></div>"});

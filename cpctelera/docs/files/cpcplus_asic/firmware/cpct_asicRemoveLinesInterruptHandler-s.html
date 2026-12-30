@@ -8,13 +8,13 @@
 
 <script type="text/javascript">var q = window.location.search;if (q.startsWith("?Theme=")){var t = q.slice(7);var e = t.indexOf(";");if (e != -1){  t = t.slice(0, e);  }document.documentElement.classList.add(t + "Theme")}</script>
 
-<a name="Functions"></a><a name="Topic131"></a><div class="CTopic TGroup LAssembly first">
+<a name="Functions"></a><a name="Topic133"></a><div class="CTopic TGroup LAssembly first">
  <div class="CTitle">Functions</div>
 </div>
 
-<a name="cpct_asicRemoveLinesInterruptHandler"></a><a name="Topic132"></a><div class="CTopic TFunction LAssembly last">
+<a name="cpct_asicRemoveLinesInterruptHandler"></a><a name="Topic134"></a><div class="CTopic TFunction LAssembly last">
  <div class="CTitle">cpct_asicRemoveLinesInterruptHandler</div>
- <div class="CBody"><p>Restore default CRTC interrupt at 300hz and remove raster line interrupt</p><div class="CHeading">C Definition</div><p><a href="../../../index.html#File:types.h:u16" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,931);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >u16</a> cpct_asicRemoveLinesInterruptHandler();</p><div class="CHeading">Assembly call</div><pre class="CText">call cpct_asicRemoveLinesInterruptHandlert_asm</pre><div class="CHeading">Return value</div><p>(u16, HL) - Previous interrupt code pointer located at 0x0039.</p><div class="CHeading">Details</div><ul><li><p>Disable Asic interrupt line raster and remove interrupt handler</p></li><li><p>Adapted from <b>cpct_removeInterruptHandler</b> see for more informations</p></li></ul><div class="CHeading">Destroyed Register values</div><p>A, DE, HL</p><div class="CHeading">Required memory</div><p>21 bytes</p><div class="CHeading">Time Measures</div><pre class="CCode">Case | microSecs(us) | CPU Cycles<br />-----------------------------------<br />Any  |      <span class="SHNumber">28</span>       |     <span class="SHNumber">112</span><br />-----------------------------------</pre></div>
+ <div class="CBody"><p>Restore default CRTC interrupt at 300hz and remove raster line interrupt</p><div class="CHeading">C Definition</div><p><a href="../../../index.html#File:types.h:u16" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,921);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >u16</a> cpct_asicRemoveLinesInterruptHandler();</p><div class="CHeading">Assembly call</div><pre class="CText">call cpct_asicRemoveLinesInterruptHandlert_asm</pre><div class="CHeading">Return value</div><p>(u16, HL) - Previous interrupt code pointer located at 0x0039.</p><div class="CHeading">Details</div><ul><li><p>Disable Asic interrupt line raster and remove interrupt handler</p></li><li><p>Adapted from <b>cpct_removeInterruptHandler</b> see for more informations</p></li></ul><div class="CHeading">Destroyed Register values</div><p>A, DE, HL</p><div class="CHeading">Required memory</div><p>21 bytes</p><div class="CHeading">Time Measures</div><pre class="CCode">Case | microSecs(us) | CPU Cycles<br />-----------------------------------<br />Any  |      <span class="SHNumber">28</span>       |     <span class="SHNumber">112</span><br />-----------------------------------</pre></div>
 </div>
 
 </body></html>

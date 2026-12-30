@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:sprites/drawToSpriteBuffer/clip/cpct_drawSpriteClipToSpriteBufferMasked.asm",{680:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Draws a clipped, masked sprite into a sprite buffer.</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:sprites/drawToSpriteBuffer/clip/cpct_drawSpriteClipToSpriteBufferMasked.asm",{678:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Draws a clipped, masked sprite into a sprite buffer.</div></div>"});

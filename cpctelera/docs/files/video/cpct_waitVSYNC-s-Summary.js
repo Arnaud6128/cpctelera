@@ -1,1 +1,1 @@
-﻿NDFramePage.OnPageTitleLoaded("File:video/cpct_waitVSYNC.s","cpct_waitVSYNC.s");NDSummary.OnSummaryLoaded("File:video/cpct_waitVSYNC.s",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[855,0,1,"Functions","Functions"],[856,0,0,"cpct_waitVSYNC","cpct_waitVSYNC"]]);
+﻿NDFramePage.OnPageTitleLoaded("File:video/cpct_waitVSYNC.s","cpct_waitVSYNC.s");NDSummary.OnSummaryLoaded("File:video/cpct_waitVSYNC.s",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[857,0,1,"Functions","Functions"],[858,0,0,"cpct_waitVSYNC","cpct_waitVSYNC"]]);

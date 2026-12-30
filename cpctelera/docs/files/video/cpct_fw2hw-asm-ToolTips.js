@@ -1,1 +1,1 @@
-﻿NDContentPage.OnToolTipsLoaded({914:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Converts an array of firmware colour values into their equivalent hardware colour values.</div></div>"});
+﻿NDContentPage.OnToolTipsLoaded({916:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Converts an array of firmware colour values into their equivalent hardware colour values.</div></div>"});
