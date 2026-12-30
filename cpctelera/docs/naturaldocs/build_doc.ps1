@@ -75,5 +75,24 @@ $new = $text.Substring(0, $open) + '[' + ($ordered -join ',') + $text.Substring(
 [IO.File]::WriteAllText($menu, $new, (New-Object Text.UTF8Encoding $false))
 Write-Host "Menu reordered ($($ordered.Count) entries)."
 
+# Natural Docs 2.x only makes a heading of a "Label:" line when every word is capitalized. The sources write
+# "Destroyed Register values:", "Required memory:"...: those paragraphs are turned into headings here
+$labels = 'Assembly [Cc]all', 'C [Dd]efinition', 'Input Parameters', 'Parameters', 'Return value', 'Known limitations',
+          'Known issues', 'Requirements and limitations', 'Destroyed Register values', 'Required memory',
+          'Size of generated code', 'Time Measures', 'Use example', 'Examples of use'
+$regex = [regex]('<p>((?:' + ($labels -join '|') + ')(?: \([^)<]*\))?):(?: (.*?))?</p>')
+$count = 0
+foreach ($page in Get-ChildItem (Join-Path $html 'files*') -Directory | Get-ChildItem -Recurse -File -Filter *.html) {
+    $src = [IO.File]::ReadAllText($page.FullName)
+    $out = $regex.Replace($src, {
+        param($m)
+        $script:count++
+        $body = if ($m.Groups[2].Value) { '<p>' + $m.Groups[2].Value + '</p>' } else { '' }
+        '<div class="CHeading">' + $m.Groups[1].Value + '</div>' + $body
+    })
+    if ($out -cne $src) { [IO.File]::WriteAllText($page.FullName, $out, (New-Object Text.UTF8Encoding $false)) }
+}
+Write-Host "Headings restored ($count)."
+
 # Natural Docs only copies images that are referenced from comments; the header logo (see cpctelera.css) is not
 Copy-Item (Join-Path $project 'images\cpct_logo_long_190x49.png') (Join-Path $html 'images') -Force

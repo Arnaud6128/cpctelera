@@ -1,1 +1,1 @@
-﻿NDFramePage.OnPageTitleLoaded("File:strings/cpct_getchar.s","cpct_getchar.s");NDSummary.OnSummaryLoaded("File:strings/cpct_getchar.s",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[773,0,1,"Functions","Functions"],[774,0,0,"getchar","getchar"]]);
+﻿NDFramePage.OnPageTitleLoaded("File:strings/cpct_getchar.s","cpct_getchar.s");NDSummary.OnSummaryLoaded("File:strings/cpct_getchar.s",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[825,0,1,"Functions","Functions"],[826,0,0,"getchar","getchar"]]);

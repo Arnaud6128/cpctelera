@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:sprites/flipping/cpct_getBottomLeftPtr.asm",{706:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Gets a pointer to the bottom-left byte of a sprite in video memory, knowing its top-left byte and height.</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:sprites/flipping/cpct_getBottomLeftPtr.asm",{748:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Gets a pointer to the bottom-left byte of a sprite in video memory, knowing its top-left byte and height.</div></div>"});

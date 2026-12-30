@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html class="NDPage NDContentPage"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>arkosTracker_PlayerAkm.s</title><link rel="stylesheet" type="text/css" href="../../styles/main.css" /><script type="text/javascript" src="../../styles/main.js"></script><script type="text/javascript">NDLoader.LoadJS("Content", "../../styles/");</script></head>
 
@@ -8,38 +8,43 @@
 
 <script type="text/javascript">var q = window.location.search;if (q.startsWith("?Theme=")){var t = q.slice(7);var e = t.indexOf(";");if (e != -1){  t = t.slice(0, e);  }document.documentElement.classList.add(t + "Theme")}</script>
 
-<a name="Functions"></a><a name="Topic22"></a><div class="CTopic TGroup LAssembly first">
+<a name="Functions"></a><a name="Topic18"></a><div class="CTopic TGroup LAssembly first">
  <div class="CTitle">Functions</div>
 </div>
 
-<a name="cpct_PLY_AKM_InitSoundEffects"></a><a name="Topic23"></a><div class="CTopic TFunction LAssembly">
+<a name="cpct_PLY_AKM_InitSoundEffects"></a><a name="Topic19"></a><div class="CTopic TFunction LAssembly">
  <div class="CTitle">cpct_PLY_AKM_InitSoundEffects</div>
- <div class="CBody"><p>Initializes the sound effects. It MUST be called at any times before a first sound effect is triggered.&nbsp; It doesn't matter whether the song is playing or not, or if it has been initialized or not.</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKM_InitSoundEffects(void* sfx_song_data) __z88dk_fastcall</p><p>Input Parameters (2 bytes): (2B&nbsp; HL) sfx_song_data - Address to the sound effects data</p><p>Assembly call (Input parameters on registers):</p><pre class="CText">call cpct_PLY_AKM_InitSoundEffects_asm</pre></div>
+ <div class="CBody"><p>Initializes the sound effects. It MUST be called at any times before a first sound effect is triggered.&nbsp; It doesn't matter whether the song is playing or not, or if it has been initialized or not.</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKM_InitSoundEffects(void* sfx_song_data) __z88dk_fastcall</p><div class="CHeading">Input Parameters (2 bytes)</div><p>(2B&nbsp; HL) sfx_song_data - Address to the sound effects data</p><div class="CHeading">Assembly call (Input parameters on registers)</div><pre class="CText">call cpct_PLY_AKM_InitSoundEffects_asm</pre></div>
 </div>
 
-<a name="cpct_PLY_AKM_PlaySoundEffect"></a><a name="Topic24"></a><div class="CTopic TFunction LAssembly">
+<a name="cpct_PLY_AKM_PlaySoundEffect"></a><a name="Topic20"></a><div class="CTopic TFunction LAssembly">
  <div class="CTitle">cpct_PLY_AKM_PlaySoundEffect</div>
- <div class="CBody"><p>Plays a sound effect. If a previous one was already playing on the same channel, it is replaced.&nbsp; This does not actually plays the sound effect, but programs its playing.&nbsp; The music player, when called, will call the PLY_AKG_PlaySoundEffectsStream method below.</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKM_PlaySoundEffect(u8 sfx_num, u8 channel, u16 volume) __z88dk_callee;</p><p>Input Parameters (3 bytes): (1B A) - Sound effect number (&gt;0!)&nbsp; (1B C) - The channel where to play the sound effect (0, 1, 2) (1B B)&nbsp; Inverted volume (0 = full volume, 16 = no sound). Hardware sounds are also lowered</p><p>Assembly call (Input parameters on registers):</p><pre class="CText">call cpct_PLY_AKM_PlaySoundEffect_asm</pre><p>Destroyed Register values: AF', AF, BC, DE, HL</p></div>
+ <div class="CBody"><p>Plays a sound effect. If a previous one was already playing on the same channel, it is replaced.&nbsp; This does not actually plays the sound effect, but programs its playing.&nbsp; The music player, when called, will call the PLY_AKG_PlaySoundEffectsStream method below.</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKM_PlaySoundEffect(u8 sfx_num, u8 channel, u16 volume) __z88dk_callee;</p><div class="CHeading">Input Parameters (3 bytes)</div><p>(1B A) - Sound effect number (&gt;0!)&nbsp; (1B C) - The channel where to play the sound effect (0, 1, 2) (1B B)&nbsp; Inverted volume (0 = full volume, 16 = no sound). Hardware sounds are also lowered</p><div class="CHeading">Assembly call (Input parameters on registers)</div><pre class="CText">call cpct_PLY_AKM_PlaySoundEffect_asm</pre><div class="CHeading">Destroyed Register values</div><p>AF', AF, BC, DE, HL</p></div>
 </div>
 
-<a name="cpct_PLY_AKM_StopSoundEffectFromChannel"></a><a name="Topic25"></a><div class="CTopic TFunction LAssembly">
+<a name="cpct_PLY_AKM_StopSoundEffectFromChannel"></a><a name="Topic21"></a><div class="CTopic TFunction LAssembly">
  <div class="CTitle">cpct_PLY_AKM_StopSoundEffectFromChannel</div>
- <div class="CBody"><p>Stops a sound effect. Nothing happens if there was no sound effect.</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKM_StopSoundEffectFromChannel(u8 channel) __z88dk_fastcall;</p><p>Input Parameters (1 bytes): (1B A) - Channel number</p><p>Assembly call (Input parameters on registers):</p><pre class="CText">call cpct_PLY_AKM_StopSoundEffectFromChannel_asm</pre><p>Destroyed Register values: AF, DE, HL</p></div>
+ <div class="CBody"><p>Stops a sound effect. Nothing happens if there was no sound effect.</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKM_StopSoundEffectFromChannel(u8 channel) __z88dk_fastcall;</p><div class="CHeading">Input Parameters (1 bytes)</div><p>(1B A) - Channel number</p><div class="CHeading">Assembly call (Input parameters on registers)</div><pre class="CText">call cpct_PLY_AKM_StopSoundEffectFromChannel_asm</pre><div class="CHeading">Destroyed Register values</div><p>AF, DE, HL</p></div>
 </div>
 
-<a name="cpct_PLY_AKG_Init"></a><a name="Topic26"></a><div class="CTopic TFunction LAssembly">
+<a name="cpct_PLY_AKG_Init"></a><a name="Topic22"></a><div class="CTopic TFunction LAssembly">
  <div class="CTitle">cpct_PLY_AKG_Init</div>
- <div class="CBody"><p>Initializes the player.</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKM_Init(void* songdata, u16 subSong) __z88dk_callee;</p><p>Input Parameters (3 bytes): (2B HL) - Song data (1B A)&nbsp; - Subsong index</p><p>Assembly call (Input parameters on registers):</p><pre class="CText">call cpct_PLY_AKG_Init_asm</pre></div>
+ <div class="CBody"><p>Initializes the player.</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKM_Init(void* songdata, u16 subSong) __z88dk_callee;</p><div class="CHeading">Input Parameters (3 bytes)</div><p>(2B HL) - Song data (1B A)&nbsp; - Subsong index</p><div class="CHeading">Assembly call (Input parameters on registers)</div><pre class="CText">call cpct_PLY_AKG_Init_asm</pre></div>
 </div>
 
-<a name="cpct_PLY_AKG_Stop"></a><a name="Topic27"></a><div class="CTopic TFunction LAssembly">
+<a name="cpct_PLY_AKG_Stop"></a><a name="Topic23"></a><div class="CTopic TFunction LAssembly">
  <div class="CTitle">cpct_PLY_AKG_Stop</div>
- <div class="CBody"><p>Stops the music. This code can be removed if you don't intend to stop it!</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKG_Stop(void);</p><p>Assembly call (Input parameters on registers):</p><pre class="CText">call cpct_PLY_AKG_Stop_asm</pre></div>
+ <div class="CBody"><p>Stops the music. This code can be removed if you don't intend to stop it!</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKG_Stop(void);</p><div class="CHeading">Assembly call (Input parameters on registers)</div><pre class="CText">call cpct_PLY_AKG_Stop_asm</pre></div>
 </div>
 
-<a name="cpct_PLY_AKM_Play"></a><a name="Topic28"></a><div class="CTopic TFunction LAssembly last">
+<a name="cpct_PLY_AKM_SetFadeOut"></a><a name="Topic24"></a><div class="CTopic TFunction LAssembly">
+ <div class="CTitle">cpct_PLY_AKM_SetFadeOut</div>
+ <div class="CBody"><p>Sets the fade out value, subtracted from the volume of the 3 channels (music and sound effects) by the next calls to cpct_PLY_AKM_Play. Make it change from frame to frame to fade in or out.&nbsp; A hardware sound (volume envelope) is played with a fixed volume while the value is not 0.&nbsp; The value is kept by cpct_PLY_AKM_Init: set it back to 0 to hear the next song.</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKM_SetFadeOut(u8 value) __z88dk_fastcall;</p><div class="CHeading">Input Parameters (1 byte)</div><p>(1B L) value - 0 = full volume (no fade), 16 or more = silence</p><div class="CHeading">Assembly call (Input parameters on registers)</div><pre class="CText">ld a, #value<br />call cpct_PLY_AKM_SetFadeOut_asm</pre></div>
+</div>
+
+<a name="cpct_PLY_AKM_Play"></a><a name="Topic25"></a><div class="CTopic TFunction LAssembly last">
  <div class="CTitle">cpct_PLY_AKM_Play</div>
- <div class="CBody"><p>Plays one frame of the song. It MUST have been initialized before.&nbsp; The stack is saved and restored, but is diverted, so watch out for the interruptions.</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKM_Play(void);</p><p>Assembly call (Input parameters on registers):</p><pre class="CText">call Pcpct_PLY_AKM_Play_asm</pre></div>
+ <div class="CBody"><p>Plays one frame of the song. It MUST have been initialized before.&nbsp; The stack is saved and restored, but is diverted, so watch out for the interruptions.</p><div class="CHeading">C Definition</div><p>void cpct_PLY_AKM_Play(void);</p><div class="CHeading">Assembly call (Input parameters on registers)</div><pre class="CText">call cpct_PLY_AKM_Play_asm</pre></div>
 </div>
 
 </body></html>

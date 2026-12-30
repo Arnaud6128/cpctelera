@@ -1,1 +1,1 @@
-﻿NDContentPage.OnToolTipsLoaded({850:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Changes one colour value of the Palette, similarly to BASIC\'s INK instruction.</div></div>"});
+﻿NDContentPage.OnToolTipsLoaded({904:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Changes one colour value of the Palette, similarly to BASIC\'s INK instruction.</div></div>"});

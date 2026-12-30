@@ -60,13 +60,14 @@
 ;;    AF, BC, DE, HL
 ;;
 ;; Required memory:
-;;    104 bytes for code and 96 bytes of data
+;;    C-bindings   - 167 bytes of code and 96 bytes of data
+;;    ASM-bindings - 164 bytes of code and 96 bytes of data
 ;;
 ;; (start code)
 ;;    Case                        | microSecs (us) | CPU Cycles
 ;;   -----------------------------------------------------------
-;;    Modify pens and intensity   | ~4834          | ~19336
-;;    Modify pens only            | ~4812          | ~19248
+;;    Modify pens and intensity   | ~4594          | ~18376
+;;    Modify pens only            | ~4572          | ~18288
 ;;    Modify intensity only       | ~51            | ~204
 ;;   ---------------------------------------------------------------------------------
 ;; (end code)
@@ -77,8 +78,7 @@
     dec     hl                          ;; [2] Move to previous bayer matrix value
     ld      a,(hl)                      ;; [2] get bayer matrix value
     cp      c                           ;; [1] Compare with current intensity
-    jr      nc,#lbl                     ;; [2/3] If < intensity use pen1 so jump
-    jr      z,#lbl                      ;; [2/3] If = intensity use pen1 so jump
+    jr      nc,#lbl                     ;; [2/3] If >= intensity use pen1 so jump
     ld      a,b                         ;; [1] A = current computed octet
     and     #CPLMASK                    ;; [2] Clear current pixel
     ld      b,a                         ;; [1] Stores it

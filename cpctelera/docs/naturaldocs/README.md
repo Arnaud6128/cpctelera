@@ -26,7 +26,7 @@ The output goes to `docs\`.  The first run on a clean checkout may need `docs\` 
 | `menu_order.txt` | Order of the top level entries of the left menu (one per line)                |
 | `cpctelera.css`  | Style: CPCtelera logo in the header                                           |
 | `images\`        | Images used by the documentation comments, plus the logo                      |
-| `build_doc.ps1`  | Runs Natural Docs, then applies `menu_order.txt` to `docs\menu\files.js`       |
+| `build_doc.ps1`  | Runs Natural Docs, then applies `menu_order.txt` to `docs\menu\files.js` and restores the headings       |
 
 `Working Data\` is Natural Docs' cache (ignored by git).  Delete it to force a rebuild.
 

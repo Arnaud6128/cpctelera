@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html class="NDPage NDContentPage"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>cpct_luts.h.s</title><link rel="stylesheet" type="text/css" href="../../styles/main.css" /><script type="text/javascript" src="../../styles/main.js"></script><script type="text/javascript">NDLoader.LoadJS("Content", "../../styles/");</script></head>
 
@@ -8,18 +8,18 @@
 
 <script type="text/javascript">var q = window.location.search;if (q.startsWith("?Theme=")){var t = q.slice(7);var e = t.indexOf(";");if (e != -1){  t = t.slice(0, e);  }document.documentElement.classList.add(t + "Theme")}</script>
 
-<a name="LUTs"></a><a name="Topic430"></a><div class="CTopic TFile LAssembly first">
+<a name="LUTs"></a><a name="Topic462"></a><div class="CTopic TFile LAssembly first">
  <div class="CTitle">LUTs (Look-Up-Tables)</div>
  <div class="CBody"><p>Useful macros for accessing and managing Look-Up-Tables</p></div>
 </div>
 
-<a name="Macros"></a><a name="Topic431"></a><div class="CTopic TGroup LAssembly">
+<a name="Macros"></a><a name="Topic463"></a><div class="CTopic TGroup LAssembly">
  <div class="CTitle">Macros</div>
 </div>
 
-<a name="cpctm_lutget8"></a><a name="Topic432"></a><div class="CTopic TMacro LAssembly last">
+<a name="cpctm_lutget8"></a><a name="Topic464"></a><div class="CTopic TMacro LAssembly last">
  <div class="CTitle">cpctm_lutget8</div>
- <div class="CBody"><p>Gets a value from a 256-byte-max 8-bit table into A register</p><div class="CHeading">Parameters</div><table class="CDefinitionList"><tr><td class="CDLEntry">Table</td><td class="CDLDefinition"><p>Memory address where the 256-byte-max table starts. It can be either an hexadecimal, decimal or octal address, or a symbol (the table name).</p></td></tr><tr><td class="CDLEntry">TR1</td><td class="CDLDefinition"><p>An 8-bits register from the set {B, D, H}</p></td></tr><tr><td class="CDLEntry">TR2</td><td class="CDLDefinition"><p>An 8-bits register from the set {C, E, L}. This register must match TR1 to form a valid 16-bits register (BC, DE or HL), as the register TR1'TR2 will be loaded with the address of the table, to be the base pointer.</p></td></tr></table><div class="CHeading">Input Registers</div><table class="CDefinitionList"><tr><td class="CDLEntry">A</td><td class="CDLDefinition"><p>Index in the LUT to be accessed.</p></td></tr></table><div class="CHeading">Return Value</div><table class="CDefinitionList"><tr><td class="CDLEntry">A</td><td class="CDLDefinition"><p>Value got from the LUT ( table[TR1'TR2 + A] )</p></td></tr></table><div class="CHeading">Details</div><p>This macro gets a value from a table into the A register. The process is simple:</p><p>1. It loads the address of the table in the 16-bits register TR1'TR2 2. It adds the index (A) to TR1'TR2&nbsp; (TR1'TR2 += A) 3. It loads into A register the byte pointed by TR1'TR2</p><div class="CHeading">Modified Registers</div><p>AF, TR1, TR2</p><p>Required memory: 9 bytes</p><div class="CHeading">Time Measures</div><pre class="CCode"> Case | microSecs(us) | CPU Cycles<br />------------------------------------<br /> Any  |      <span class="SHNumber">10</span>       |     <span class="SHNumber">40</span><br />------------------------------------</pre></div>
+ <div class="CBody"><p>Gets a value from a 256-byte-max 8-bit table into A register</p><div class="CHeading">Parameters</div><table class="CDefinitionList"><tr><td class="CDLEntry">Table</td><td class="CDLDefinition"><p>Memory address where the 256-byte-max table starts. It can be either an hexadecimal, decimal or octal address, or a symbol (the table name).</p></td></tr><tr><td class="CDLEntry">TR1</td><td class="CDLDefinition"><p>An 8-bits register from the set {B, D, H}</p></td></tr><tr><td class="CDLEntry">TR2</td><td class="CDLDefinition"><p>An 8-bits register from the set {C, E, L}. This register must match TR1 to form a valid 16-bits register (BC, DE or HL), as the register TR1'TR2 will be loaded with the address of the table, to be the base pointer.</p></td></tr></table><div class="CHeading">Input Registers</div><table class="CDefinitionList"><tr><td class="CDLEntry">A</td><td class="CDLDefinition"><p>Index in the LUT to be accessed.</p></td></tr></table><div class="CHeading">Return Value</div><table class="CDefinitionList"><tr><td class="CDLEntry">A</td><td class="CDLDefinition"><p>Value got from the LUT ( table[TR1'TR2 + A] )</p></td></tr></table><div class="CHeading">Details</div><p>This macro gets a value from a table into the A register. The process is simple:</p><p>1. It loads the address of the table in the 16-bits register TR1'TR2 2. It adds the index (A) to TR1'TR2&nbsp; (TR1'TR2 += A) 3. It loads into A register the byte pointed by TR1'TR2</p><div class="CHeading">Modified Registers</div><p>AF, TR1, TR2</p><div class="CHeading">Required memory</div><p>9 bytes</p><div class="CHeading">Time Measures</div><pre class="CCode"> Case | microSecs(us) | CPU Cycles<br />------------------------------------<br /> Any  |      <span class="SHNumber">10</span>       |     <span class="SHNumber">40</span><br />------------------------------------</pre></div>
 </div>
 
 </body></html>

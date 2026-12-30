@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:bitarray/cpct_getBit.asm",{56:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Returns the status of a given bit into a bitarray (0 or !0)</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:bitarray/cpct_getBit.asm",{60:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Returns the status of a given bit into a bitarray (0 or !0)</div></div>"});

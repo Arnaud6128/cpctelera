@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html class="NDPage NDContentPage"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>cpct_asicSetScrollVert.asm</title><link rel="stylesheet" type="text/css" href="../../../styles/main.css" /><script type="text/javascript" src="../../../styles/main.js"></script><script type="text/javascript">NDLoader.LoadJS("Content", "../../../styles/");</script></head>
 
@@ -8,13 +8,13 @@
 
 <script type="text/javascript">var q = window.location.search;if (q.startsWith("?Theme=")){var t = q.slice(7);var e = t.indexOf(";");if (e != -1){  t = t.slice(0, e);  }document.documentElement.classList.add(t + "Theme")}</script>
 
-<a name="Functions"></a><a name="Topic165"></a><div class="CTopic TGroup LAssembly first">
+<a name="Functions"></a><a name="Topic183"></a><div class="CTopic TGroup LAssembly first">
  <div class="CTitle">Functions</div>
 </div>
 
-<a name="cpct_asicSetScrollVert"></a><a name="Topic166"></a><div class="CTopic TFunction LAssembly last">
+<a name="cpct_asicSetScrollVert"></a><a name="Topic184"></a><div class="CTopic TFunction LAssembly last">
  <div class="CTitle">cpct_asicSetScrollVert</div>
- <div class="CBody"><p>Scroll vertically screen per pixel</p><div class="CHeading">C Definition</div><p>void cpct_asicSetScrollVert(&lt;u8&gt; <b>scroll_vert</b>) __z88dk_fastcall;</p><p>Assembly call:</p><pre class="CText">call cpct_asicSetScrollVert_asm</pre><div class="CHeading">Input Parameters (1 Bytes)</div><table class="CDefinitionList"><tr><td class="CDLEntry">(1B A) scroll_vert</td><td class="CDLDefinition"><p>in pixels (max 7 because 3-Bits value)</p></td></tr></table><p>Requirements and limitations:</p><ul><li><p>The functions <b>cpct_asicUnlock</b> and <b>cpct_asicPageConnect</b> must be called before using this function.</p></li><li><p>The Asic registers are paged from 0x4000 to 0x7FFF <b>beware</b> the code located in this area will be hidden.</p></li><li><p>Asic page can be disconnected with <b>cpct_asicPageDisconnect</b> function to recover code at 0x4000 to 0x7FFF.</p></li></ul><p>Destroyed Register values: A, D, L</p><p>Required memory: C-binding&nbsp; - 0 bytes ASM-binding - 0 bytes</p><div class="CHeading">Time Measures</div><pre class="CCode">Case       | microSecs(us) | CPU Cycles<br />----------------------------------------<br />Any        |     <span class="SHNumber">16</span>        |    <span class="SHNumber">64</span><br />Asm saving |     <span class="SHNumber">0</span>         |    <span class="SHNumber">0</span><br />----------------------------------------</pre></div>
+ <div class="CBody"><p>Scroll vertically screen per pixel</p><div class="CHeading">C Definition</div><p>void cpct_asicSetScrollVert(&lt;u8&gt; <b>scroll_vert</b>) __z88dk_fastcall;</p><div class="CHeading">Assembly call</div><pre class="CText">call cpct_asicSetScrollVert_asm</pre><div class="CHeading">Input Parameters (1 Bytes)</div><table class="CDefinitionList"><tr><td class="CDLEntry">(1B L) scroll_vert</td><td class="CDLDefinition"><p>in pixels (max 7 because 3-Bits value)</p></td></tr></table><div class="CHeading">Requirements and limitations</div><ul><li><p>The functions <b>cpct_asicUnlock</b> and <b>cpct_asicPageConnect</b> must be called before using this function.</p></li><li><p>The Asic registers are paged from 0x4000 to 0x7FFF <b>beware</b> the code located in this area will be hidden.</p></li><li><p>Asic page can be disconnected with <b>cpct_asicPageDisconnect</b> function to recover code at 0x4000 to 0x7FFF.</p></li></ul><div class="CHeading">Destroyed Register values</div><p>A, D, HL</p><div class="CHeading">Required memory</div><p>C-binding&nbsp; - 0 bytes ASM-binding - 0 bytes</p><div class="CHeading">Time Measures</div><pre class="CCode">Case       | microSecs(us) | CPU Cycles<br />----------------------------------------<br />Any        |     <span class="SHNumber">21</span>        |    <span class="SHNumber">84</span><br />Asm saving |     <span class="SHNumber">0</span>         |    <span class="SHNumber">0</span><br />----------------------------------------</pre></div>
 </div>
 
 </body></html>

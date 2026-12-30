@@ -14,3 +14,13 @@
 	border-radius: 4px;
 	}
 
+/* Parameter lists: the entry (register and name, e.g. "(2B HL) rgb_array") stays on one line */
+td.CDLEntry {
+	white-space: nowrap;
+	}
+
+/* Paragraphs indented as a block under their heading (by default only their first line is) */
+.CBody > p {
+	text-indent: 0;
+	margin-left: 2.25rem;
+	}

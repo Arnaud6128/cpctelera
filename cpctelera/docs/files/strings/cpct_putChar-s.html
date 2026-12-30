@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html class="NDPage NDContentPage"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>cpct_putChar.s</title><link rel="stylesheet" type="text/css" href="../../styles/main.css" /><script type="text/javascript" src="../../styles/main.js"></script><script type="text/javascript">NDLoader.LoadJS("Content", "../../styles/");</script></head>
 
@@ -8,13 +8,13 @@
 
 <script type="text/javascript">var q = window.location.search;if (q.startsWith("?Theme=")){var t = q.slice(7);var e = t.indexOf(";");if (e != -1){  t = t.slice(0, e);  }document.documentElement.classList.add(t + "Theme")}</script>
 
-<a name="Functions"></a><a name="Topic771"></a><div class="CTopic TGroup LAssembly first">
+<a name="Functions"></a><a name="Topic823"></a><div class="CTopic TGroup LAssembly first">
  <div class="CTitle">Functions</div>
 </div>
 
-<a name="putchar"></a><a name="Topic772"></a><div class="CTopic TFunction LAssembly last">
+<a name="putchar"></a><a name="Topic824"></a><div class="CTopic TFunction LAssembly last">
  <div class="CTitle">putchar</div>
- <div class="CBody"><p>Prints a character on the screen using firmware routines. This function is required by printf when we use C standard library.</p><div class="CHeading">C Definition</div><p>void <a href="../../index.html#File:strings/cpct_putChar.s:putchar" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,772);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >putchar</a> (char c)</p><div class="CHeading">Details</div><p>This function is required by C standard library to be able to use printf.&nbsp; It defines a way to print a given character to the screen. This version of the function makes use of firmware to print.</p><p>Known limitations: <b>Firmware</b> must be <b>ENABLED</b> to be able to use this function.</p><p>Side-effects: Calling this function with firmware disabled yields undefined behaviour, but normally leads to firmware being reenabled (unless 0xBB5A has been overwritten previously).</p><p>Destroyed Register values: AF, BC, DE, HL</p><p>Required memory: 4 bytes</p><div class="CHeading">Time Measures</div><pre class="CCode">Case   | microSecs(us) | CPU Cycles<br />-------------------------------------<br />C Call |   <span class="SHNumber">16</span> + PC     |   <span class="SHNumber">64</span> + PC<br />-------------------------------------<br />Any    |    <span class="SHNumber">9</span> + PC     |   <span class="SHNumber">36</span> + PC<br />-------------------------------------</pre><p>PC = Time used in the call to firmware Print Charater function</p></div>
+ <div class="CBody"><p>Prints a character on the screen using firmware routines. This function is required by printf when we use C standard library.</p><div class="CHeading">C Definition</div><p>void <a href="../../index.html#File:strings/cpct_putChar.s:putchar" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,824);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >putchar</a> (char c)</p><div class="CHeading">Details</div><p>This function is required by C standard library to be able to use printf.&nbsp; It defines a way to print a given character to the screen. This version of the function makes use of firmware to print.</p><div class="CHeading">Known limitations</div><p><b>Firmware</b> must be <b>ENABLED</b> to be able to use this function.</p><p>Side-effects: Calling this function with firmware disabled yields undefined behaviour, but normally leads to firmware being reenabled (unless 0xBB5A has been overwritten previously).</p><div class="CHeading">Destroyed Register values</div><p>AF, BC, DE, HL</p><div class="CHeading">Required memory</div><p>4 bytes</p><div class="CHeading">Time Measures</div><pre class="CCode">Case   | microSecs(us) | CPU Cycles<br />-------------------------------------<br />C Call |   <span class="SHNumber">16</span> + PC     |   <span class="SHNumber">64</span> + PC<br />-------------------------------------<br />Any    |    <span class="SHNumber">9</span> + PC     |   <span class="SHNumber">36</span> + PC<br />-------------------------------------</pre><p>PC = Time used in the call to firmware Print Charater function</p></div>
 </div>
 
 </body></html>

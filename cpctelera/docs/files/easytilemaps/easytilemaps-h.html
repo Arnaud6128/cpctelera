@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html class="NDPage NDContentPage"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>easytilemaps.h</title><link rel="stylesheet" type="text/css" href="../../styles/main.css" /><script type="text/javascript" src="../../styles/main.js"></script><script type="text/javascript">NDLoader.LoadJS("Content", "../../styles/");</script></head>
 
@@ -8,17 +8,17 @@
 
 <script type="text/javascript">var q = window.location.search;if (q.startsWith("?Theme=")){var t = q.slice(7);var e = t.indexOf(";");if (e != -1){  t = t.slice(0, e);  }document.documentElement.classList.add(t + "Theme")}</script>
 
-<a name="EasyTilemaps"></a><a name="Topic196"></a><div class="CTopic TSection LC first">
+<a name="EasyTilemaps"></a><a name="Topic214"></a><div class="CTopic TSection LC first">
  <div class="CTitle">EasyTilemaps</div>
 </div>
 
-<a name="Macros"></a><a name="Topic197"></a><div class="CTopic TGroup LC">
+<a name="Macros"></a><a name="Topic215"></a><div class="CTopic TGroup LC">
  <div class="CTitle">Macros</div>
 </div>
 
-<a name="cpct_etm_drawTilemap2x4"></a><a name="Topic198"></a><div class="CTopic TMacro LC last">
+<a name="cpct_etm_drawTilemap2x4"></a><a name="Topic216"></a><div class="CTopic TMacro LC last">
  <div class="CTitle">cpct_etm_drawTilemap2x4</div>
- <div class="CBody"><p>This macro uses <a href="../../index.html#File:easytilemaps/cpct_etm_drawTileBox2x4.asm:cpct_etm_drawTileBox2x4" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,218);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpct_etm_drawTileBox2x4</a> to draw a complete tilemap.</p><div class="CHeading">C Definition</div><p>#define <a href="../../index.html#File:easytilemaps/easytilemaps.h:cpct_etm_drawTilemap2x4" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,198);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpct_etm_drawTilemap2x4</a> (<b>W</b>, <b>H</b>, <b>SCR</b>, <b>TM</b>)</p><p>Parameters (1 byte): (1B) W&nbsp; - Width&nbsp; of the tilemap in tiles (1B) H&nbsp; - Height of the tilemap in tiles (2B) SCR - Pointer to the screen or backbuffer location where tilemap will be drawn (2B) TM&nbsp; - Pointer to the tilemap</p><div class="CHeading">Details</div><p>This macro draws a complete tilemap <b>TM</b> of size <b>W</b>, <b>H</b>, at the location <b>SCR</b> in video memory or a backbuffer. It's main purpose is to simplify this operation, while saving some space, as no other function is required for drawing the full tilemap.</p><p>Drawing a full tilemap could also be done much faster with <a href="../../index.html#File:easytilemaps/cpct_etm_drawTilemap2x4_f.asm:cpct_etm_drawTilemap2x4_f" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,214);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpct_etm_drawTilemap2x4_f</a>, but that will include the code for that function in the final binary. If speed is not a great concern when drawing the full tilemap, using this macro is prefered to save some space.</p></div>
+ <div class="CBody"><p>This macro uses <a href="../../index.html#File:easytilemaps/cpct_etm_drawTileBox2x4.asm:cpct_etm_drawTileBox2x4" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,242);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpct_etm_drawTileBox2x4</a> to draw a complete tilemap.</p><div class="CHeading">C Definition</div><p>#define <a href="../../index.html#File:easytilemaps/easytilemaps.h:cpct_etm_drawTilemap2x4" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,216);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpct_etm_drawTilemap2x4</a> (<b>W</b>, <b>H</b>, <b>SCR</b>, <b>TM</b>)</p><div class="CHeading">Parameters (1 byte)</div><p>(1B) W&nbsp; - Width&nbsp; of the tilemap in tiles (1B) H&nbsp; - Height of the tilemap in tiles (2B) SCR - Pointer to the screen or backbuffer location where tilemap will be drawn (2B) TM&nbsp; - Pointer to the tilemap</p><div class="CHeading">Details</div><p>This macro draws a complete tilemap <b>TM</b> of size <b>W</b>, <b>H</b>, at the location <b>SCR</b> in video memory or a backbuffer. It's main purpose is to simplify this operation, while saving some space, as no other function is required for drawing the full tilemap.</p><p>Drawing a full tilemap could also be done much faster with <a href="../../index.html#File:easytilemaps/cpct_etm_drawTilemap2x4_f.asm:cpct_etm_drawTilemap2x4_f" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,230);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpct_etm_drawTilemap2x4_f</a>, but that will include the code for that function in the final binary. If speed is not a great concern when drawing the full tilemap, using this macro is prefered to save some space.</p></div>
 </div>
 
 </body></html>

@@ -1,1 +1,1 @@
-﻿NDSummary.OnToolTipsLoaded("File:sprites/screenToSprite/cpct_getScreenToSprite.asm",{758:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Copies sprite data from screen video memory to a linear array (a sprite)</div></div>"});
+﻿NDSummary.OnToolTipsLoaded("File:sprites/screenToSprite/cpct_getScreenToSprite.asm",{800:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Copies sprite data from screen video memory to a linear array (a sprite)</div></div>"});

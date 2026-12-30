@@ -1,1 +1,1 @@
-﻿NDContentPage.OnToolTipsLoaded({566:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Directly replace a color and draw a sprite to video memory.</div></div>"});
+﻿NDContentPage.OnToolTipsLoaded({608:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Directly replace a color and draw a sprite to video memory.</div></div>"});

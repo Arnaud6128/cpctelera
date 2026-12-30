@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html class="NDPage NDContentPage"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>drawToSpriteBuffer.h.s</title><link rel="stylesheet" type="text/css" href="../../../styles/main.css" /><script type="text/javascript" src="../../../styles/main.js"></script><script type="text/javascript">NDLoader.LoadJS("Content", "../../../styles/");</script></head>
 
@@ -8,18 +8,18 @@
 
 <script type="text/javascript">var q = window.location.search;if (q.startsWith("?Theme=")){var t = q.slice(7);var e = t.indexOf(";");if (e != -1){  t = t.slice(0, e);  }document.documentElement.classList.add(t + "Theme")}</script>
 
-<a name="Macros"></a><a name="Topic663"></a><div class="CTopic TSection LAssembly first">
+<a name="Macros"></a><a name="Topic705"></a><div class="CTopic TSection LAssembly first">
  <div class="CTitle">Macros (asm)</div>
  <div class="CBody"><p>Useful sprite-buffer related macros designed to be used in your assembler programs</p></div>
 </div>
 
-<a name="Macros(2)"></a><a name="Topic664"></a><div class="CTopic TGroup LAssembly">
+<a name="Macros(2)"></a><a name="Topic706"></a><div class="CTopic TGroup LAssembly">
  <div class="CTitle">Macros</div>
 </div>
 
-<a name="cpctm_spriteBufferPtr_asm"></a><a name="Topic665"></a><div class="CTopic TMacro LAssembly last">
+<a name="cpctm_spriteBufferPtr_asm"></a><a name="Topic707"></a><div class="CTopic TMacro LAssembly last">
  <div class="CTitle">cpctm_spriteBufferPtr_asm</div>
- <div class="CBody"><p>Calculates a pointer inside a sprite-buffer based on (X,Y) coordinates relative to the sprite-buffer space, and WIDTH of the sprite-buffer. Calculated pointer is then loaded into a selected 16-bit register</p><div class="CHeading">ASM Definition</div><p>.macro <a href="../../../index.html#File:sprites/drawToSpriteBuffer/drawToSpriteBuffer.h.s:cpctm_spriteBufferPtr_asm" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,665);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpctm_spriteBufferPtr_asm</a> <b>REG16</b>, <b>SPRITE</b>, <b>WIDTH</b>, <b>X</b>, <b>Y</b></p><div class="CHeading">Parameters</div><table class="CDefinitionList"><tr><td class="CDLEntry">REG16</td><td class="CDLDefinition"><p>16-bits register where the final result will be loaded</p></td></tr><tr><td class="CDLEntry">SPRITE</td><td class="CDLDefinition"><p>Pointer to the start of the Sprite-Buffer array</p></td></tr><tr><td class="CDLEntry">WIDTH</td><td class="CDLDefinition"><p>Width in bytes of each line of the Sprite-Buffer Array care with this value not to overlap other parts of the code.</p></td></tr><tr><td class="CDLEntry">X</td><td class="CDLDefinition"><p>X coordinate of the point inside the sprite to be calculated</p></td></tr><tr><td class="CDLEntry">Y</td><td class="CDLDefinition"><p>Y coordinate of the point inside the sprite to be calculated</p></td></tr></table><p>Known limitations:</p><ul><li><p>This macro can only be used from assembly programs and files. It is not visible from C scope. For C programs please uses <a href="../../../index.html#File:sprites/drawToSpriteBuffer/drawToSpriteBuffer.h:cpctm_spriteBufferPtr" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,670);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpctm_spriteBufferPtr</a>.</p></li><li><p>This macro will <b>only</b> work with constant values as parameters. All the calculations must be done in compilation time. If fed with any variable parameter an assembler error will be raised.</p></li></ul></div>
+ <div class="CBody"><p>Calculates a pointer inside a sprite-buffer based on (X,Y) coordinates relative to the sprite-buffer space, and WIDTH of the sprite-buffer. Calculated pointer is then loaded into a selected 16-bit register</p><div class="CHeading">ASM Definition</div><p>.macro <a href="../../../index.html#File:sprites/drawToSpriteBuffer/drawToSpriteBuffer.h.s:cpctm_spriteBufferPtr_asm" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,707);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpctm_spriteBufferPtr_asm</a> <b>REG16</b>, <b>SPRITE</b>, <b>WIDTH</b>, <b>X</b>, <b>Y</b></p><div class="CHeading">Parameters</div><table class="CDefinitionList"><tr><td class="CDLEntry">REG16</td><td class="CDLDefinition"><p>16-bits register where the final result will be loaded</p></td></tr><tr><td class="CDLEntry">SPRITE</td><td class="CDLDefinition"><p>Pointer to the start of the Sprite-Buffer array</p></td></tr><tr><td class="CDLEntry">WIDTH</td><td class="CDLDefinition"><p>Width in bytes of each line of the Sprite-Buffer Array care with this value not to overlap other parts of the code.</p></td></tr><tr><td class="CDLEntry">X</td><td class="CDLDefinition"><p>X coordinate of the point inside the sprite to be calculated</p></td></tr><tr><td class="CDLEntry">Y</td><td class="CDLDefinition"><p>Y coordinate of the point inside the sprite to be calculated</p></td></tr></table><div class="CHeading">Known limitations</div><ul><li><p>This macro can only be used from assembly programs and files. It is not visible from C scope. For C programs please uses <a href="../../../index.html#File:sprites/drawToSpriteBuffer/drawToSpriteBuffer.h:cpctm_spriteBufferPtr" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,710);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >cpctm_spriteBufferPtr</a>.</p></li><li><p>This macro will <b>only</b> work with constant values as parameters. All the calculations must be done in compilation time. If fed with any variable parameter an assembler error will be raised.</p></li></ul></div>
 </div>
 
 </body></html>

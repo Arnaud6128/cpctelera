@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html class="NDPage NDContentPage"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>cpct_getchar.s</title><link rel="stylesheet" type="text/css" href="../../styles/main.css" /><script type="text/javascript" src="../../styles/main.js"></script><script type="text/javascript">NDLoader.LoadJS("Content", "../../styles/");</script></head>
 
@@ -8,13 +8,13 @@
 
 <script type="text/javascript">var q = window.location.search;if (q.startsWith("?Theme=")){var t = q.slice(7);var e = t.indexOf(";");if (e != -1){  t = t.slice(0, e);  }document.documentElement.classList.add(t + "Theme")}</script>
 
-<a name="Functions"></a><a name="Topic773"></a><div class="CTopic TGroup LAssembly first">
+<a name="Functions"></a><a name="Topic825"></a><div class="CTopic TGroup LAssembly first">
  <div class="CTitle">Functions</div>
 </div>
 
-<a name="getchar"></a><a name="Topic774"></a><div class="CTopic TFunction LAssembly last">
+<a name="getchar"></a><a name="Topic826"></a><div class="CTopic TFunction LAssembly last">
  <div class="CTitle">getchar</div>
- <div class="CBody"><p>Reads a character from the input keyboard buffer and returns its ASCII code.&nbsp; If no character is available, it blocks until one is inserted.</p><div class="CHeading">C Definition</div><p>char <a href="../../index.html#File:strings/cpct_getchar.s:getchar" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,774);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >getchar</a> ()</p><div class="CHeading">Details</div><p>This function may be required by other C standard library functions such as scanf or gets. It defines a way to get a single input character read from keyboard, in ASCII form. This version of the function makes use of firmware to read from keyboard.&nbsp; This function is designed to be used from a C language call only. Although it could be called from assembly code, it is not advised. You may prefer to call 0xBB06 directly instead and save these bytes and cycles.</p><p>Known limitations: <b>Firmware</b> must be <b>ENABLED</b> to be able to use this function.</p><p>Side-effects: Calling this function with firmware disabled yields undefined behaviour, but normally leads to firmware being reenabled (unless 0xBB06 has been overwritten previously).</p><p>Destroyed Register values: AF, L</p><p>Required memory: 4 bytes</p><div class="CHeading">Time Measures</div><pre class="CCode">Case   | microSecs(us) | CPU Cycles<br />-------------------------------------<br />C Call |    <span class="SHNumber">9</span> + WC     |   <span class="SHNumber">36</span> + WC<br />-------------------------------------</pre><p>WC = Time used in the call to firmware KM_WAIT_CHAR function</p></div>
+ <div class="CBody"><p>Reads a character from the input keyboard buffer and returns its ASCII code.&nbsp; If no character is available, it blocks until one is inserted.</p><div class="CHeading">C Definition</div><p>char <a href="../../index.html#File:strings/cpct_getchar.s:getchar" target="_top" onmouseover="NDContentPage.OnLinkMouseOver(event,826);" onmouseout="NDContentPage.OnLinkMouseOut(event);" >getchar</a> ()</p><div class="CHeading">Details</div><p>This function may be required by other C standard library functions such as scanf or gets. It defines a way to get a single input character read from keyboard, in ASCII form. This version of the function makes use of firmware to read from keyboard.&nbsp; This function is designed to be used from a C language call only. Although it could be called from assembly code, it is not advised. You may prefer to call 0xBB06 directly instead and save these bytes and cycles.</p><div class="CHeading">Known limitations</div><p><b>Firmware</b> must be <b>ENABLED</b> to be able to use this function.</p><p>Side-effects: Calling this function with firmware disabled yields undefined behaviour, but normally leads to firmware being reenabled (unless 0xBB06 has been overwritten previously).</p><div class="CHeading">Destroyed Register values</div><p>AF, L</p><div class="CHeading">Required memory</div><p>4 bytes</p><div class="CHeading">Time Measures</div><pre class="CCode">Case   | microSecs(us) | CPU Cycles<br />-------------------------------------<br />C Call |    <span class="SHNumber">9</span> + WC     |   <span class="SHNumber">36</span> + WC<br />-------------------------------------</pre><p>WC = Time used in the call to firmware KM_WAIT_CHAR function</p></div>
 </div>
 
 </body></html>
