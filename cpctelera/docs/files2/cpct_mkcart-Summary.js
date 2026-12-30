@@ -1,0 +1,1 @@
+﻿NDFramePage.OnPageTitleLoaded("File2:cpct_mkcart","cpct_mkcart");NDSummary.OnSummaryLoaded("File2:cpct_mkcart",[["Bash","Bash"]],[["Files","File"]],[[12,0,0,"the place of each file","the_place_of_each_file"]]);

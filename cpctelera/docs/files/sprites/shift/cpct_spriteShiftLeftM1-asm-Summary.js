@@ -1,0 +1,1 @@
+﻿NDFramePage.OnPageTitleLoaded("File:sprites/shift/cpct_spriteShiftLeftM1.asm","cpct_spriteShiftLeftM1.asm");NDSummary.OnSummaryLoaded("File:sprites/shift/cpct_spriteShiftLeftM1.asm",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[809,0,1,"Functions","Functions"],[810,0,0,"cpct_spriteShiftLeftM1","cpct_spriteShiftLeftM1"]]);

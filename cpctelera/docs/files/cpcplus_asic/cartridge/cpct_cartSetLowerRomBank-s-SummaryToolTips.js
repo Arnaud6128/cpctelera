@@ -1,0 +1,1 @@
+﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/cartridge/cpct_cartSetLowerRomBank.s",{128:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Selects the bank of the cartridge seen by the lower ROM (0x0000-0x3FFF)</div></div>"});

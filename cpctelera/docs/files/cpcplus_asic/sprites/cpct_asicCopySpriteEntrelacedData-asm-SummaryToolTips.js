@@ -1,0 +1,1 @@
+﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/sprites/cpct_asicCopySpriteEntrelacedData.asm",{153:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Copies a 16x16 hardware sprite (256 bytes) from an interlaced source buffer to ASIC sprite memory, selecting frame 0 (low nibble) or frame 1 (high nibble)</div></div>"});

@@ -1,0 +1,1 @@
+﻿NDSummary.OnToolTipsLoaded("File:geometry/M1/bayer/cpct_setBayerMatrixM1.asm",{294:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Sets starting screen adress, intensity and color pens of 4x4 Bayer dithering APIs</div></div>"});

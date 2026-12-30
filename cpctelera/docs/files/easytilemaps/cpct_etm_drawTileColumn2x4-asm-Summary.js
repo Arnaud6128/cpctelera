@@ -1,0 +1,1 @@
+﻿NDFramePage.OnPageTitleLoaded("File:easytilemaps/cpct_etm_drawTileColumn2x4.asm","cpct_etm_drawTileColumn2x4.asm");NDSummary.OnSummaryLoaded("File:easytilemaps/cpct_etm_drawTileColumn2x4.asm",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[231,0,1,"Functions","Functions"],[232,0,0,"cpct_etm_drawTileColumn2x4","cpct_etm_drawTileColumn2x4"]]);

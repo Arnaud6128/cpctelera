@@ -1,0 +1,1 @@
+﻿NDFramePage.OnPageTitleLoaded("File:geometry/cpct_clipTriangle.s","cpct_clipTriangle.s");NDSummary.OnSummaryLoaded("File:geometry/cpct_clipTriangle.s",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[319,0,1,"Functions","Functions"],[320,0,0,"cpct_clipTriangle","cpct_clipTriangle"]]);

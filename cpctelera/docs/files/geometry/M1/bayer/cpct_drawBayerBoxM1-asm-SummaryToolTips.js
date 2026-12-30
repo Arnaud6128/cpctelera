@@ -1,0 +1,1 @@
+﻿NDSummary.OnToolTipsLoaded("File:geometry/M1/bayer/cpct_drawBayerBoxM1.asm",{298:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Draw a rectangular box on screen using bayer dithering.</div></div>"});

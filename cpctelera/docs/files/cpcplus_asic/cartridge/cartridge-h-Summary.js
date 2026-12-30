@@ -1,0 +1,1 @@
+﻿NDFramePage.OnPageTitleLoaded("File:cpcplus_asic/cartridge/cartridge.h","cartridge.h");NDSummary.OnSummaryLoaded("File:cpcplus_asic/cartridge/cartridge.h",[["C/C++","C"]],[["Groups","Group"]],[[122,0,0,"Banks of the cartridge (CPC Plus / GX4000)","Banks_of_the_cartridge"]]);

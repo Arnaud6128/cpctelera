@@ -1,0 +1,1 @@
+﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/cartridge/cpct_picoGxSaveRead.asm",{116:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Reads the save of a PicoGX cartridge</div></div>"});

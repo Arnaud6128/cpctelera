@@ -1,0 +1,1 @@
+﻿NDSummary.OnToolTipsLoaded("File2:cpct_mkcart",{});

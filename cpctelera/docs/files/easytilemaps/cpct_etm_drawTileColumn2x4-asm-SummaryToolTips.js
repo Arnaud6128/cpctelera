@@ -1,0 +1,1 @@
+﻿NDSummary.OnToolTipsLoaded("File:easytilemaps/cpct_etm_drawTileColumn2x4.asm",{232:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Draws a column of 2x4-byte tiles from a tilemap: 2 tiles for each of the <b>nrows</b> character rows (the 2 tiles of a character row are drawn on its pixel lines 0-3 and 4-7).</div></div>"});

@@ -1,0 +1,1 @@
+﻿NDSummary.OnToolTipsLoaded("File:sprites/shift/cpct_spriteShiftLeftM0.asm",{812:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Shifts a sprite, encoded in screen pixel format, <b>mode 0</b>, one pixel to the left, and stores the result in another array that is one byte wider. No pixel is lost.</div></div>"});

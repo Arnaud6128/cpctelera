@@ -1,0 +1,1 @@
+﻿NDFramePage.OnPageTitleLoaded("File:cpcplus_asic/cartridge/cpct_isPicoGxPresent.s","cpct_isPicoGxPresent.s");NDSummary.OnSummaryLoaded("File:cpcplus_asic/cartridge/cpct_isPicoGxPresent.s",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[125,0,1,"Functions","Functions"],[126,0,0,"cpct_isPicoGxPresent","cpct_isPicoGxPresent"]]);

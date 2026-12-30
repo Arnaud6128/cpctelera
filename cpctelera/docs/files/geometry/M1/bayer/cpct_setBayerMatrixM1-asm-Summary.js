@@ -1,0 +1,1 @@
+﻿NDFramePage.OnPageTitleLoaded("File:geometry/M1/bayer/cpct_setBayerMatrixM1.asm","cpct_setBayerMatrixM1.asm");NDSummary.OnSummaryLoaded("File:geometry/M1/bayer/cpct_setBayerMatrixM1.asm",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[293,0,1,"Functions","Functions"],[294,0,0,"cpct_setBayerMatrixM1","cpct_setBayerMatrixM1"]]);

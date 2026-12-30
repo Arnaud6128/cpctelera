@@ -1,0 +1,1 @@
+﻿NDFramePage.OnPageTitleLoaded("File:cpcplus_asic/cartridge/cpct_picoGxSaveWrite.asm","cpct_picoGxSaveWrite.asm");NDSummary.OnSummaryLoaded("File:cpcplus_asic/cartridge/cpct_picoGxSaveWrite.asm",[["Assembly","Assembly"]],[["Functions","Function"],["Groups","Group"]],[[113,0,1,"Functions","Functions"],[114,0,0,"cpct_picoGxSaveWrite","cpct_picoGxSaveWrite"]]);

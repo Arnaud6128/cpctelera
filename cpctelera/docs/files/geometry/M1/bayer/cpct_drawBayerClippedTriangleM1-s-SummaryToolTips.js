@@ -1,0 +1,1 @@
+﻿NDSummary.OnToolTipsLoaded("File:geometry/M1/bayer/cpct_drawBayerClippedTriangleM1.s",{296:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Clip and draw a input triangle using bayer dithering.</div></div>"});

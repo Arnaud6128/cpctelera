@@ -1,0 +1,1 @@
+﻿NDSummary.OnToolTipsLoaded("File:cpcplus_asic/cartridge/cpct_picoGxSaveWrite.asm",{114:"<div class=\"NDToolTip TFunction LAssembly\"><div class=\"TTSummary\">Writes the save of a PicoGX cartridge (file saves/&lt;cartridge name&gt;.SAV of its SD card)</div></div>"});
