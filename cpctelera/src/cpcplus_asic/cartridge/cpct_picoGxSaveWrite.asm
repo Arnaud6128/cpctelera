@@ -50,6 +50,10 @@
 ;;  * PicoGX firmware 1.0.5 or above. On another cartridge it only reads the ROM.
 ;;  * After the commit the PicoGX is busy writing the SD card (duration not known) and ignores the commands:
 ;; check what was written with <cpct_picoGxSaveRead>, retrying until it is right.
+;;  * The byte of the save which follows the data (offset *size*) may be overwritten: the first read of the
+;; stop command (offset 0x133C) is made in write mode, so it can be saved as a data (0x3C). Seen with the PicoGX
+;; plugin of ACE-DL, not checked on a real PicoGX. Keep nothing there: save all the data in one call. With
+;; *size* = 16384 the plugin keeps the offset 0 unchanged.
 ;;  * The ASIC must be unlocked (<cpct_asicUnlock>) and the firmware disabled.
 ;;  * *WARNING*: nothing checks *window*. A wrong one crashes the program or gives wrong data. The window must be
 ;; 0x00, 0x40 or 0x80 (0xC000 cannot be one) and its block of 16 KB must not hold:

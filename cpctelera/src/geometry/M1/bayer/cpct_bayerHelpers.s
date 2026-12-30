@@ -342,7 +342,7 @@ bt_setNewAdress:
 ;;-------------------------------------------------------------------------------
 .area   _DATA
 
-;; Default data is computed with pen1 = 1 and pen2 = 2
+;; 0xFF values force the computation at the first call of cpct_setBayerMatrixM1
 bayer_pen1::        .db    0xFF                 ;; (1) Current pen1 value (0..3) - default to recompute
 bayer_pen2::        .db    0xFF                 ;; (1) Current pen2 value (0..3) - default to recompute
 bayer_intensity::   .db    0xFF                 ;; (1) Current intensity (0..15) - default to recompute
@@ -365,6 +365,6 @@ bayer_matrix4x4_end::
 
 ;; LUT of 16 intensity by 4 lines octet values
 ;; Small buffer to help bayer_LUTM1 to align on 4 for easy line adding in adress with an OR
-paddingForAlignment:: .ds 3                     ;; (3) Padding values to align on 4
+paddingForAlignment:  .ds 3                     ;; (3) Padding values to align on 4
 bayer_lutM1::         .ds 64                    ;; (64) 16 values of 4 lines + 3 to find an alignement adress
 bayer_lutM1_end::

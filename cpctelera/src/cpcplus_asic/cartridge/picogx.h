@@ -27,6 +27,8 @@
 //    16 KB per cartridge, kept on the SD card. Protocol: https://github.com/Neo2003/PicoGX (Programming.md).
 // The write starts at the offset 0 of the save and is committed at its end; the PicoGX is then busy for a
 // while, so check the data by reading them back.
+//    The byte following the written data may be overwritten by the stop command (0x3C, seen with the ACE-DL
+// plugin, not checked on a real PicoGX): write all the data of the save in one call.
 //    During each function, the cartridge is seen in a block of 16 KB, the window, chosen by the caller.
 // WARNING: it is not checked. A wrong window crashes the program or gives wrong data. The window must not hold
 // the code of the function (see its address in the .map file of the program) nor, to write, any byte of the
