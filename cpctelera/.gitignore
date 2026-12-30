@@ -1,2 +1,5 @@
 z80libs/
 docs/naturaldocs/Working Data/
+
+# The generated documentation is versioned (the root .gitignore excludes *.html)
+!docs/**/*.html
