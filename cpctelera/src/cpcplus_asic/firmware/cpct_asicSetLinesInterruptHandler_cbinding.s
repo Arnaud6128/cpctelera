@@ -41,14 +41,6 @@ _cpct_asicSetLinesInterruptHandler::
    pop  af                       ;; [3] AF = Return address
    pop  de                       ;; [3] DE = Size of array (<=255)
    push af                       ;; [4] Put returning address from AF in the stack as this function uses __z88dk_callee convention 
-   ld   a, e                     ;; [1] A = E (Size of array) 
-   
-   ;; Getting parameters from stack
- ;  pop  af                       ;; [3] AF = Return address
- ;  pop  bc                       ;; [3] BC = Interrupt Handler function
- ;  pop  hl                       ;; [3] HL = Array of lines interrupt
- ;  pop  de                       ;; [3] DE = Size of array (<=255)
- ;  push af                       ;; [4] Put returning address from AF in the stack as this function uses __z88dk_callee convention 
- ;  ld   a, e                     ;; [1] A = E (Size of array)   
+   ld   a, e                     ;; [1] A = E (Size of array)  
 
 .include /cpct_asicSetLinesInterruptHandler.asm/ 
