@@ -87,7 +87,10 @@ foreach ($page in Get-ChildItem (Join-Path $html 'files*') -Directory | Get-Chil
     $out = $regex.Replace($src, {
         param($m)
         $script:count++
-        $body = if ($m.Groups[2].Value) { '<p>' + $m.Groups[2].Value + '</p>' } else { '' }
+        $rest = $m.Groups[2].Value
+        # A "* " list that follows such a label is merged into its paragraph: it is turned back into a list
+        $body = if ($rest -match '^\* ') { '<ul><li>' + (($rest.Substring(2) -split '\s+\* ') -join '</li><li>') + '</li></ul>' }
+                elseif ($rest) { '<p>' + $rest + '</p>' } else { '' }
         '<div class="CHeading">' + $m.Groups[1].Value + '</div>' + $body
     })
     if ($out -cne $src) { [IO.File]::WriteAllText($page.FullName, $out, (New-Object Text.UTF8Encoding $false)) }
