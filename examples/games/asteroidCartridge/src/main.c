@@ -283,14 +283,14 @@ void InterruptFunction(u8 line) __z88dk_fastcall
 //        
 void SetInterruptHandler(void)
 {
-    // Defines three lines of interruptions
-    static const u8 lines[] = {1, 20, 60, 90, 120, (u8)(STARS_AREA_HEIGHT-2), ASIC_SCREEN_HEIGHT};
+    // Lines of the interruptions, ended by 0
+    static const u8 lines[] = {1, 20, 60, 90, 120, (u8)(STARS_AREA_HEIGHT-2), ASIC_SCREEN_HEIGHT, 0};
 
     // Wait screen refresh is starting to top
     cpct_waitVSYNCStart();
     
     // Set lines interrupt
-    cpct_asicSetLinesInterruptHandler(InterruptFunction, lines, sizeof(lines));
+    cpct_asicSetLinesInterruptHandler(InterruptFunction, lines);
 }
 
 ////////////////////////////////////////////////////
