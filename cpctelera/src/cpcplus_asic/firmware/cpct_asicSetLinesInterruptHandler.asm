@@ -26,26 +26,26 @@
 ;;    Define lines raster interrupt with a user provided function as new interrupt handler.
 ;;
 ;; C Definition:
-;;    void <cpct_asicSetLinesInterruptHandler> ( void (*intHandler)(u8 line), <u8*> *lines_interrupt*, <u16> *nb_lines*) __z88dk_callee
+;;    void <cpct_asicSetLinesInterruptHandler> ( void (*intHandler)(u8 line), const <u8*> *lines_interrupt*) __z88dk_callee
 ;;
-;; Input Parameters (2 Bytes):
+;; Input Parameters (4 Bytes):
 ;;   (2B BC) intHandler      - A pointer to the function that will handle interrupts from now on
-;;   (2B HL) lines_interrupt - Array with the line number (1..200) where the interruptions will occured
-;;   (1B A)  nb_lines        - Size of the array
-;; 
+;;   (2B HL) lines_interrupt - Array with the line numbers (1..200) where the interruptions will occur, ended by 0
+;;
 ;; Assembly call:
 ;;    > call cpct_asicSetLinesInterruptHandler_asm
 ;;
 ;; Parameter Restrictions:
 ;;
-;;    * *intHandler* (HL) can theoretically be any 16-bit value. However, it must point to 
-;; the start of a function that will be called at each interrupt. If it points to somewhere else, 
-;; undefined behaviour will happen. Most probably, the program will crash as random code will 
+;;    * *intHandler* (BC) can theoretically be any 16-bit value. However, it must point to
+;; the start of a function that will be called at each interrupt. If it points to somewhere else,
+;; undefined behaviour will happen. Most probably, the program will crash as random code will
 ;; be executed (that placed at the provided address). User defined function (*intHandler*)
-;; must not return any value and have *u8 line* parameters to indicate on which line the interrupt occurs.
-;; * *lines_interrupt* Define all raster lines number (1..200) where the interrupter handler will be executed.
-;; A value of 0 will reset the interrupt to default 300hz.
-;; * *nb_lines* Size of the array corresponding of number of raster lines interrupt
+;; must not return any value and have *u8 line* parameter (__z88dk_fastcall, register L) to indicate
+;; on which line the interrupt occurs.
+;;    * *lines_interrupt* (HL) Raster line numbers (1..200) where the interrupt handler will be executed,
+;; in the order of the screen, ended by a 0. It must contain at least one line before the 0, and no 0
+;; in the middle. The array is read at each interrupt: it must stay in memory.
 ;;
 ;; Details:
 ;;    Adapted from *cpct_setInterruptHandler* see for more informations
@@ -57,7 +57,7 @@
 ;; function must not return any value and have *u8 line* parameters to indicate on which line the interrupt occurs.
 ;;
 ;;    This function creates wrapper code to safely call user provided *intHandler*. This
-;; code saves registers on the stack (AF, BC, DE, HL and IX) and restores them after 
+;; code saves registers on the stack (AF, BC, DE, HL, IX and IY) and restores them after 
 ;; user code from *intHandler* finishes. Therefore, user does not have to worry about
 ;; saving registers. However, *be very careful if you modify the alternate set of 
 ;; registers* (AF', BC', DE', HL') as they will not be saved by default. User is 
@@ -69,9 +69,9 @@
 ;;    A, BC, DE, HL
 ;;
 ;; Required memory:
-;;    C-binding   - 82 bytes (6 C-binding + 17 bytes function + 59 bytes for safe interrupt wrapper code)
-;;    ASM-binding - 76 bytes (17 bytes function + 59 bytes for safe interrupt wrapper code)
-;;    
+;;    C-binding   - 78 bytes (3 C-binding + 31 bytes function + 44 bytes for safe interrupt wrapper code)
+;;    ASM-binding - 75 bytes (31 bytes function + 44 bytes for safe interrupt wrapper code)
+;;
 ;; Time Measures:
 ;;
 ;;  * This first measure is the time required for cpct_asicSetLinesInterruptHandler to 
@@ -80,8 +80,8 @@
 ;; (start code)
 ;; Case       | microSecs (us) | CPU Cycles
 ;; -----------------------------------------
-;; Any        |      70        |    280
-;; Asm saving |     -17        |    -68
+;; Any        |      48        |    192
+;; Asm saving |      -3        |    -12
 ;; -----------------------------------------
    
 ;; (end code)
@@ -91,18 +91,18 @@
 ;; call user's *intHandler*, program the next interrupt line and restoring the registers and returning.
 ;; This overhead is to be assumed each time interrupt handler is called, before the user's *intHandler* call.
 ;; (start code)
-;; Overhead         | microSecs (us) | CPU Cycles
-;; ------------------------------------------------
-;; Before call      |      34        |    136
-;; In total         |      88        |    352
-;; In total (reset) |      95        |    380
-;; ------------------------------------------------
-;;    - Before call: Overhead time that occurs since interrupt is produced until save registers and call 
-;;      to user-defined interrupt-handler takes place (including call instruction time)
-;;    - In total: Total time the wrapper adds as overhead to the call to the user interrupt handler. This
-;;      is the general case, when no reset is required.
-;;    - In total (reset): Same as 'In total', but requiring the reset of the interrupt array sequence. This
-;;      includes reseting counters and pointers to start issuing interrupt raster lines from the first one.
+;; Overhead             | microSecs (us) | CPU Cycles
+;; ----------------------------------------------------
+;; Before call          |      36        |    144
+;; In total             |      84        |    336
+;; In total (restart)   |      88        |    352
+;; ----------------------------------------------------
+;;    - Before call: Overhead time that occurs since interrupt is produced until the call to the
+;;      user-defined interrupt-handler takes place (including the jump at 0x0038 and the call), not
+;;      including the time the Z80 takes to accept the interrupt.
+;;    - In total: Total time the wrapper adds as overhead to the call to the user interrupt handler.
+;;    - In total (restart): Same as 'In total', when the 0 has been read and the first line of the
+;;      array is programmed again.
 ;; (end code)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -113,13 +113,10 @@
 .equ JP_opcode,       0xC3    ;; Opcode for JP instruction
 
    ld (safeInterruptHandlerCall), bc           ;; [6] Place the pointer to the user interrupt handler function
-   ld (total_raslines), a                      ;; [4] Store size of array of lines interrupt
-   ld (remaining_rasline_counter), a           ;; [4] And store the same value in the counter to initiate it with the total number of raster lines (it counts downwards)
-   ld (raslines_array_ptr), hl                 ;; [5] Save the pointer to the start of the raster lines array
-   ld (ptr_next_rasline_val), hl               ;; [5] And save same pointer as the pointer to the next raster line to be used by interrupts (the first)
    ld a, (hl)                                  ;; [2] A = First raster line number from array
    ld (next_rasline), a                        ;; [4] Save this rasterline number for the time when the interrupt occurs (it will be passed to user interrupt handler)
-   
+   ld (ptr_next_rasline_val), hl               ;; [5] Pointer to the raster line of the next interrupt (the first)
+   ld (raslines_array_ptr), hl                 ;; [5] Save the pointer to the start of the raster lines array
    ;; Modify interrupt vector to call save interrupt handler hook (code below)
    di                                          ;; [1] Disable interrupts  
    ld (#ASIC_RASTER_INT), a                    ;; [4] Setting the first interrupt line value
@@ -130,17 +127,12 @@
    ei                                          ;; [1] Reenable interrupts
    ret                                         ;; [3] Return
   
-;; Counter of the remaining raster lines in this frame
-remaining_rasline_counter: .db #byte_ph
-
 ;; Interrupt Handler Safe Wrapper Code. This is the code that
 ;; will be called at the start of the interrupt, and this code 
-;; will call user defined function, after saving registers. It 
-;; also returns using reti for user comfortability.
-;;  Overhead: 106 microSecs
+;; will call user defined function, after saving registers.
+;;  Interrupts are already disabled when it starts (the Z80 disables them when it accepts one)
 ;;
 cpct_asicSafeInterruptHandlerHook:
-   di       ;; [1] Disable interrupts
    push  af ;; [4] /
    push  bc ;; [4] |  Save all 
    push  de ;; [4] |  standard registers 
@@ -162,32 +154,16 @@ safeInterruptHandlerCall = .+1
    ;;
    ;; Set up next raster interrupt line
    ;;
-   ld    hl, #remaining_rasline_counter    ;; [3] HL Points to the remaining raster lines counter variable
-   dec  (hl)                               ;; [2] --Remaining_raslines_counter
-   jr    z, restore_raslines_counter       ;; [2/3] A==0 ? Then we have finished delivering all raster lines, restart again from first
-
-   ;; A!=0 : There are still some raster line interrupts to be delivered
-   ;; Point to next one and set variables for next call to this interrupt routine
 ptr_next_rasline_val = .+1
    ld    hl, #word_ph                     ;; [3] HL Points to present item in the line-index array
    inc   hl                               ;; [2] HL points to next raster line value
    ld    a, (hl)                          ;; [2] A = Next ASIC raster line in which to launch an interrupt
-   jr    exit                             ;; [3] Exit routine without restoring raster line counter
-                                          ;; (This should only be done when no more raster lines are available on the array)
-;;
-;; Restore the raster line counter to restart issuing raster line interrupts
-;; from the first one again. This must be called every time all raster line
-;; interrupts have been launched to cicle them.
-;;
-restore_raslines_counter:
-total_raslines = .+1
-   ld   a, #byte_ph                       ;; [2] A = total number of raster line interrupts
-   ld  (remaining_rasline_counter), a     ;; [4] Save this number for next interrupt call
+   or    a                                ;; [1] 0 = End of the array ?
+   jr   nz, exit                          ;; [2/3] No : program it
+
 raslines_array_ptr = .+1
    ld   hl, #word_ph                      ;; [3] HL = Pointer to the start of the raster lines array
-   ld  (ptr_next_rasline_val), hl         ;; [5] Save this pointer for next interrupt call
-   ld   a, (hl)                           ;; [2] A = first raster line number
-
+   ld    a, (hl)                          ;; [2] A = first raster line number
 exit:
    ;; Program next raster interrupt line
    ;;
@@ -203,4 +179,4 @@ exit:
    pop  af  ;; [3] \
    
    ei       ;; [1] Reenable interrupts
-   reti     ;; [3] Return to main program
+   ret      ;; [3] Return to main program

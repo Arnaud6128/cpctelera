@@ -1,6 +1,6 @@
 ;;-----------------------------LICENSE NOTICE------------------------------------
 ;;  This file is part of CPCtelera: An Amstrad CPC Game Engine 
-;;  Copyright (C) 2025 Arnaud Bouche (@Arnaud6128) 
+;;  Copyright (C) 2027 Arnaud Bouche (@Arnaud6128) 
 ;;  Copyright (C) 2019 ronaldo / Fremos / Cheesetea / ByteRealms (@FranGallegoBR)
 ;;
 ;;  This program is free software: you can redistribute it and/or modify
@@ -24,23 +24,14 @@
 ;;
 ;; C call binding for <cpct_asicSetLinesInterruptHandler>
 ;;
-;;   13 us, 7 bytes
+;;   3 us, 3 bytes
 ;;
-_cpct_asicSetLinesInterruptHandler::   
-   ;; Get parameters from HL and DE registers and stack ((16 + 16) + 16 bits) with __sdcccall(1) convention
+_cpct_asicSetLinesInterruptHandler::
+   ;; Get parameters from HL and DE registers with __sdcccall(1) convention
    ;; HL = Interrupt Handler function
    ;; DE = Array of lines interrupt
-   ex de, hl  ;; [1] DE <-> HL
-   
-   ;; HL = Array of lines interrupt
-   ;; DE = Interrupt Handler function
+   ex de, hl  ;; [1] HL = Array of lines interrupt, DE = Interrupt Handler function
    ld b, d    ;; [1] BC = DE = Interrupt Handler function
    ld c, e    ;; [1] |
-   
-   ;; Getting next parameters from stack
-   pop  af                       ;; [3] AF = Return address
-   pop  de                       ;; [3] DE = Size of array (<=255)
-   push af                       ;; [4] Put returning address from AF in the stack as this function uses __z88dk_callee convention 
-   ld   a, e                     ;; [1] A = E (Size of array)  
 
 .include /cpct_asicSetLinesInterruptHandler.asm/ 
