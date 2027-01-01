@@ -48,7 +48,7 @@
 // the given values is a variable, it will procuce calculation code. This code
 // will be translated by C-compiler into ASM, and may be slow.
 //
-#define cpctm_getSpriteDataPtr(SPR)    (u8*)(0x4000 + SPR*0x100)
+#define cpctm_getSpriteDataPtr(SPR)    (u8*)(0x4000 + (SPR)*0x100)
 
 //
 // Macro: cpctm_getSpriteCoordPtrX
@@ -70,7 +70,7 @@
 // the given values is a variable, it will procuce calculation code. This code
 // will be translated by C-compiler into ASM, and may be slow.
 //
-#define cpctm_getSpriteCoordPtrX(SPR) (i16*)(0x6000 + SPR*0x08)
+#define cpctm_getSpriteCoordPtrX(SPR) (i16*)(0x6000 + (SPR)*0x08)
 
 //
 // Macro: cpctm_getSpriteCoordPtrY
@@ -92,7 +92,7 @@
 // the given values is a variable, it will procuce calculation code. This code
 // will be translated by C-compiler into ASM, and may be slow.
 //
-#define cpctm_getSpriteCoordPtrY(SPR) (i16*)(0x6000 + SPR*0x08 + 2)
+#define cpctm_getSpriteCoordPtrY(SPR) (i16*)(0x6000 + (SPR)*0x08 + 2)
 
 //
 // Macro: cpctm_getSpriteZoomPtrX
@@ -114,7 +114,7 @@
 // the given values is a variable, it will procuce calculation code. This code
 // will be translated by C-compiler into ASM, and may be slow.
 //
-#define cpctm_getSpriteZoomPtr(SPR) (u8*)(0x6000 + SPR*0x08 + 4)
+#define cpctm_getSpriteZoomPtr(SPR) (u8*)(0x6000 + (SPR)*0x08 + 4)
 
 //
 // Macro: cpctm_getAsicZoomValue
@@ -136,7 +136,27 @@
 // the given values is a variable, it will procuce calculation code. This code
 // will be translated by C-compiler into ASM, and may be slow.
 //
-#define cpctm_getAsicZoomValue(X,Y)	  (u8)((u8)Y | ((u8)X << 2))
+#define cpctm_getAsicZoomValue(X,Y)	  (u8)((u8)(Y) | ((u8)(X) << 2))
+
+//
+// Macro: cpctm_asicSetSpriteZoom
+//
+//    Set hardware sprite zoom (macro version of <cpct_asicSetSpriteZoom>)
+//
+// C Definition:
+//    #define <cpctm_asicSetSpriteZoom> (*SPR*, *ZOOM_X*, *ZOOM_Y*)
+//
+// Parameters:
+//   SPR            - Hardware sprite identifier (0..15)
+//   ZOOM_X, ZOOM_Y - Width and height magnification (0 to 3, 0 hides the sprite)
+//
+// Known limitations:
+//
+//    * The Asic must be unlocked and its page connected.
+//    * With variable values, SDCC computes the address and value, which may be slower.
+//
+#define cpctm_asicSetSpriteZoom(SPR,ZOOM_X,ZOOM_Y)                 \
+   (*(volatile u8*)cpctm_getSpriteZoomPtr((SPR)) = cpctm_getAsicZoomValue((ZOOM_X),(ZOOM_Y)))
 
 // ASIC internal screen resolution
 #define ASIC_SCREEN_WIDTH              640 // Mode 2 resolution

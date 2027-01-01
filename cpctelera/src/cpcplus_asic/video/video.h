@@ -87,6 +87,46 @@
 //    <u16*> pointer to ASIC Sprite Hardware palette
 #define ASIC_SPRITE_PALETTE_LOC  (u16*)0x6422
 
+//
+// Macro: cpctm_asicSetPalColour
+//
+//    Change one colour in the Asic palette (macro version of <cpct_asicSetPalColour>)
+//
+// C Definition:
+//    #define <cpctm_asicSetPalColour> (*IDX*, *RGB*)
+//
+// Parameters:
+//   IDX - Colour index (0..15)
+//   RGB - Value in RGB (0x0GRB), see <cpctm_asicColor>
+//
+// Known limitations:
+//
+//    * The Asic must be unlocked and its page connected.
+//    * With a variable index, SDCC computes the address, which may be slower.
+//
+#define cpctm_asicSetPalColour(IDX,RGB) \
+   (((volatile u16*)(ASIC_PALETTE_LOC))[(IDX)] = (u16)(RGB))
+
+//
+// Macro: cpctm_asicSetSpritePalColour
+//
+//    Change one colour in the Hardware sprites palette (macro version of <cpct_asicSetSpritePalColour>)
+//
+// C Definition:
+//    #define <cpctm_asicSetSpritePalColour> (*IDX*, *RGB*)
+//
+// Parameters:
+//   IDX - Colour index (1..15), as in the function: index 0 is the border colour
+//   RGB - Value in RGB (0x0GRB), see <cpctm_asicColor>
+//
+// Known limitations:
+//
+//    * The Asic must be unlocked and its page connected.
+//    * With a variable index, SDCC computes the address, which may be slower.
+//
+#define cpctm_asicSetSpritePalColour(IDX,RGB) \
+   (((volatile u16*)(ASIC_BORDER_LOC))[(IDX)] = (u16)(RGB))
+
 // Constant: ASIC_SSCR_ADRESS
 //    <u8*> pointer to ASIC SSCR
 #define ASIC_SSCR_ADRESS           (u8*)0x6804
